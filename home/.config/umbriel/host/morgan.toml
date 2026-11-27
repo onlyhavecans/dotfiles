@@ -28,5 +28,5 @@ match.app_id = ["feishin", "ratune", "strawberry"]
 default_output = "BOE Display 0x00000144"
 
 [[window_rule]]
-match.app_id = ["md\\.obsidian\\.Obsidian", "signal"]
+match.app_id = ["md\\.obsidian\\.Obsidian", "signal", "proton-pass", "Todoist"]
 default_scrolling_extent = 0.333
