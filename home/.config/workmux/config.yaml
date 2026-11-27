@@ -1,6 +1,11 @@
 ---
 nerdfont: true
 agent: claude
+panes:
+  - command: <agent>
+    focus: true
+  - split: vertical
+    size: 20
 
 # Status icon lives in tmux/bar.conf window formats.
 status_format: false
