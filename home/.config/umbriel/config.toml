@@ -147,7 +147,7 @@ hide_timeout_ms = 1000
 "Mod+Y" = { action = "spawn foot yazi", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+Alt+B" = { action = "spawn firefox --private-window", repeat = false }
-"Alt+Period" = { action = "spawn voxtype record start", release = "spawn voxtype record stop", repeat = false }
+"Alt+Period" = { action = "spawn voxtype record toggle", repeat = false }
 
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
