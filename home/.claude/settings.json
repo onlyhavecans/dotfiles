@@ -69,7 +69,7 @@
   "enabledPlugins": {
     "code-review@claude-plugins-official": false,
     "codex@openai-codex": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "ponytail@ponytail": true,
     "ecc@ecc": true
