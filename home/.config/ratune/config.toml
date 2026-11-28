@@ -62,6 +62,10 @@
 #
 # Subsonic API auth (v1.16.1): random salt per request + MD5(secret+salt). See:
 # https://www.navidrome.org/docs/developers/subsonic-api/
+#
+# auth — "token" (default) or "legacy". Legacy sends the secret hex-encoded (p=enc:…) on every
+#        request instead of a salted token. Use it only for servers that reject token auth,
+#        and only over HTTPS: the encoding is reversible.
 
 [server]
 url = "https://music.squirrels.services"
@@ -78,16 +82,54 @@ alias = "Navidrome"
 #
 # default_volume — Initial UI/player volume after connect (0–100). Default: 70.
 # max_bit_rate   — Cap streaming bitrate in kbps. 0 = unlimited (server decides).
-# mpris          — Linux only: register an MPRIS player on the session bus so
-#                  media keys / playerctl work. Default: true.
+# mpris          — Linux: MPRIS on the session bus (media keys / playerctl).
+#                  macOS: Now Playing / Control Center media keys.
+#                  Default: true.
 # queue_loop     — When true, playback wraps to the first queue track after the
 #                  last one ends. Default: true. Toggle at runtime with R / ↻.
+# queue_consume  — When true, each track is removed from the queue once it
+#                  finishes playing. Default: false. Toggle at runtime with c / ⊖.
+# queue_consume_skipped — With consume on, a track skipped with next_track is
+#                  removed too. Previous-track and jumping to a queue row never
+#                  consume. Default: false.
+# queue_skip_duplicates — When true, adding a song whose id is already in the
+#                  queue does not append another copy. The highlight moves to
+#                  the existing row and the list scrolls so that row sits near
+#                  the middle of the screen. A song that is not queued is still
+#                  appended and highlighted at the bottom. Default: false.
+# daemon         — Unix only: keep a background playback process so music
+#                  continues after the TUI closes (`q` detaches, Ctrl+q /
+#                  `ratune stop` quits the daemon). Default: true.
+#                  Set false to restore in-process playback (music stops when
+#                  ratune exits). Alias: background_playback.
+# transcode      — Ask the server to transcode these suffixes via the Subsonic
+#                  `stream` `format` parameter (API 1.6.0+). The server does this
+#                  only when it has a transcoder for the target. Navidrome
+#                  provides mp3, flac, opus, and aac; other servers usually
+#                  provide mp3. Unlisted suffixes are direct-played. Playback
+#                  and the offline cache both use the transcoded bytes.
+# replay_gain    — Enable ReplayGain volume adjustments if the server supports it.
+#                  Disabled by default, but can be set to to "track", "album", or
+#                  "auto".
+#                  Uses track gain as a fallback if set to "album" but no album
+#                  gain is provided by the server.
+#                  When set to "auto", album mode is used if two consecutive tracks
+#                  are from the same album, otherwise track mode is used.
 
 [player]
 default_volume = 70
 max_bit_rate = 320   # use mp3 encoding capped in navidrome
 mpris = true
 queue_loop = true
+# queue_consume = false
+# queue_consume_skipped = false
+# queue_skip_duplicates = false
+# daemon = true
+# replay_gain = "none"
+
+# [player.transcode]
+# ape = "flac"
+# opus = "mp3"
 
 # -----------------------------------------------------------------------------
 # [ratings] — per-user song ratings (Subsonic setRating)
@@ -133,12 +175,15 @@ queue_loop = true
 # add_all_replace_album  = "Ctrl+r"   # browser, playlist overlay, favorites: replace queue and play
 # add_all_replace_artist = "Ctrl+Shift+r"  # browser: replace queue with all tracks for artist
 # add_all_prepend     = "Ctrl+Shift+p"     # browser: prepend artist/album tracks
-# shuffle             = "x"
+# shuffle             = "x"           # Now Playing: shuffle queue; Home/Browse: toggle shuffle mode
 # unshuffle           = "z"
+# toggle_shuffle_mode = "Ctrl+x"      # toggle shuffle mode (incoming adds shuffled) from any tab
 # toggle_queue_loop   = "Shift+q"     # wrap queue after last track
+# toggle_queue_consume = "c"          # remove tracks from the queue once played
 # toggle_radio        = "Shift+r"     # open/close internet radio picker
 # clear_queue         = "Shift+d"     # clear entire queue
 # remove_from_queue   = "d"           # now playing: remove highlighted track
+# queue_show_playing  = "."           # now playing: center the playing track in the queue
 # search              = "/"           # filter lists where supported
 # volume_up           = "+"
 # volume_down         = "-"
@@ -147,8 +192,10 @@ queue_loop = true
 # go_to_home          = "1"
 # go_to_browser       = "2"
 # go_to_nowplaying    = "3"
-# quit                = "q"
-# library_fzf         = "Ctrl+f"      # "" disables fuzzy picker
+# quit                = "q"           # close TUI; playback continues if a track is loaded
+# quit_stop           = "Ctrl+q"      # quit TUI and stop the playback daemon; "" disables
+library_fzf = "Alt+f"          # "" disables fuzzy picker
+library_fzf_albums = "Ctrl+f"  # album picker (one row per album); "" disables
 # library_refresh     = "Ctrl+g"      # "" disables; forced refresh if still Ctrl+g
 #                       # If you set library_refresh to Ctrl+r while album replace is also Ctrl+r,
 #                       # the app treats refresh as unset so Ctrl+g default wins.
@@ -164,7 +211,8 @@ queue_loop = true
 # home_section_next   = "Shift+j"   # home: focus next panel block
 # home_section_prev   = "Shift+k"
 # home_refresh        = "r"          # home: refresh / re-roll where applicable
-# toggle_folder_browse = "Ctrl+b"   # browse: toggle folder view (needs [ui.browsetab] folder_navigation); "" disables
+# toggle_folder_browse = "Ctrl+b"   # browse: cycle Artists → Albums → Folders (folders need folder_navigation); "" disables
+# cycle_album_sort     = "s"        # albums browse: cycle sort (newest / name / artist / frequent / starred); "" disables
 # toggle_favorite     = "f"         # toggle favorite on focused song, album, or artist (Subsonic star)
 # rate_song_1         = "Shift+1"   # rate focused/playing song 1–5 stars (Subsonic setRating)
 # rate_song_2         = "Shift+2"
@@ -173,6 +221,10 @@ queue_loop = true
 # rate_song_5         = "Shift+5"
 # rate_song_clear     = "Shift+0"   # clear song rating
 # favorites_overlay   = "Shift+f"   # favorites panel on Browse tab (`F`)
+# favorites_add_and_close = "Enter" # favorites panel: add highlighted item to queue, close panel
+# favorites_add       = "a"         # favorites panel: add highlighted item, keep panel open
+# favorites_add_all   = "Shift+a"   # favorites panel: add every song/album/artist in the section, keep open
+# server_search       = "Ctrl+s"    # search3 overlay; requires [server_search] enabled = true; "" disables key
 
 # -----------------------------------------------------------------------------
 # [theme]
@@ -205,6 +257,7 @@ queue_loop = true
 #   border_active — Reserved for themes; many panes now use accent for active frames.
 #
 # Pane outlines: optional `[theme.border_lines]` (`type` = plain|rounded|double|thick|ascii,
+# optional `[theme.border_lines.shuffle_mode]` while sticky shuffle mode is on; plus edge glyphs).
 # plus optional edge glyphs). Does not clash with the `border` colour key.
 #
 # Glyphs (optional `[theme.icon]`): transport, favorite marker, rating stars/brackets,
@@ -231,6 +284,13 @@ border_active = "#A7C080"  # green
 # Edge overrides (any set builds a custom border): top_left, top_right,
 # bottom_left, bottom_right, vertical, horizontal.
 #
+# Optional `[theme.border_lines.shuffle_mode]`: when present, pane
+# borders switch to that set while sticky shuffle mode is on. Example:
+#   [theme.border_lines]
+#   type = "rounded"
+#   [theme.border_lines.shuffle_mode]
+#   type = "double"
+#
 # Legacy still accepted: flat `[theme].border_type` / `border_top_left` / … and the
 # same keys under `[theme.icon]`.
 
@@ -243,6 +303,9 @@ type = "rounded"
 # vertical = "|"
 # horizontal = "-"
 
+# [theme.border_lines.shuffle_mode]
+# type = "double"
+
 # -----------------------------------------------------------------------------
 # [theme.icon] — optional glyph overrides (fonts without media / specialty chars)
 # -----------------------------------------------------------------------------
@@ -252,6 +315,8 @@ type = "rounded"
 #
 # playing / paused / stopped — shown for those playback states (defaults match the
 #   prior Unicode controls: pause while playing, play while paused, bare play idle).
+# queue_playing — Marker on the queue row that is currently playing.
+#   Omitted: same glyph as `stopped` (default ▶). Empty string hides it.
 # favorite — starred marker in lists / queue (default ★).
 # rating_* — 1–5 user-rating display (defaults ⭑ / ⭒ with [ ]). Legacy: [ratings].star_*.
 # Progress bar glyphs are not here — use `[ui.row_now_playing].progress_style`
@@ -263,10 +328,12 @@ type = "rounded"
 # playing = "( || )"
 # paused = "( > )"
 # stopped = ">"
+# queue_playing = ">"
 # next_song = ">>"
 # previous_song = "<<"
 # mode_shuffle = "><"
 # mode_loop = "o"
+# mode_consume = "-"
 # favorite = "*"
 # rating_filled = "*"
 # rating_empty = "-"
@@ -286,9 +353,11 @@ type = "rounded"
 # -----------------------------------------------------------------------------
 #
 # album_art_backend — "ratatui-image" (default) or "kitty-apc" (Kitty terminal APC + post-draw).
+# album_art_protocol - "auto" (default) or "kitty", "iterm2", "sixel" or "half-blocks" (only if backend is "ratatui-image").
 
 [ui]
 # album_art_backend = "ratatui-image"
+# album_art_protocol = "auto"
 
 # -----------------------------------------------------------------------------
 # [ui.general] — cross-tab chrome
@@ -296,10 +365,14 @@ type = "rounded"
 #
 # tab_bar_position — "bottom" (default) or "top". Tab strip is always 1 row high;
 #                    status bar stays at the bottom of the terminal.
+# show_volume_indicator — Show the in-app level (N%) at the bottom-right of the
+#                    status bar. false hides it. This is the in-app level, not
+#                    the OS volume. Default: true.
 
 [ui.general]
 tab_bar_position = "bottom"
-# show_volume_indicator = true   # false = hide N% in the bottom-right status bar (in-app level only)
+# show_volume_indicator = true
+# show_replaygain_state = false
 
 # -----------------------------------------------------------------------------
 # [ui.row_now_playing] — shared bottom strip defaults (Home + Browse + NP row mode)
@@ -346,27 +419,29 @@ cover_fetch_max_px = 320
 
 # [ui.hometab.layout]
 # top_height_percent — Top band height as percent of Home content (25–75). Default: 50.
-# panels — Exactly three entries, a permutation of:
-#   recent_albums | albums   (synonym)
-#   recent_tracks | tracks   (synonym)
+# panels — Exactly three distinct entries from:
+#   recent_albums     | albums (synonym)  — recently played (art strip)
+#   recent_tracks     | tracks (synonym)
 #   rediscover
+#   recently_added    | added | newest (synonyms)  — newest library additions (server)
+#   recently_released | released (synonym)         — newest releases by date/year (server)
 
 [ui.hometab.layout]
 top_height_percent = 50
 panels = ["recent_albums", "recently_added", "rediscover"]
-# panels = ["recent_albums", "rediscover", "recent_tracks"]
 # panels = ["recently_added", "recently_released", "rediscover"]
 
 # -----------------------------------------------------------------------------
 # [ui.browsetab]
 # -----------------------------------------------------------------------------
 #
-# folder_navigation — When true, Ctrl+b toggles the Browse tab between the
-#   normal artist/album/track columns and folder view (getMusicFolders for
-#   libraries, getIndexes + getMusicDirectory under the hood). Default: false.
-# mode — Default layout on startup when folder_navigation is true: "artists" or
-#   "files". When folder_navigation is false, the Browse tab always starts as
-#   artists. "genre" is still a stub.
+# folder_navigation — When true, Ctrl+b includes folder view in the browse-mode
+#   cycle (Artists → Albums → Folders). Uses getMusicFolders / getIndexes /
+#   getMusicDirectory. Default: false.
+# mode — Default Browse layout on startup: "artists" | "albums" | "files".
+#   "albums" is a flat album list. Default sort is newest; press s to cycle
+#   (newest / name / artist / …). "files" needs folder_navigation = true.
+#   "genre" is still a stub.
 # mouse_wheel_scroll_lines — Rows to move per mouse wheel tick in Browse lists
 #   (artists, albums, tracks, and folder browse). Default: 1. Keyboard j/k always
 #   moves one row.
@@ -374,6 +449,7 @@ panels = ["recent_albums", "recently_added", "rediscover"]
 [ui.browsetab]
 folder_navigation = false
 mode = "artists"
+# mode = "albums"
 # mouse_wheel_scroll_lines = 10
 
 # -----------------------------------------------------------------------------
@@ -433,6 +509,11 @@ location = "right"
 # enabled — If false, visualizer cannot be opened. Default: true.
 # visible — Start visible. Default: false.
 # location — "left" | "right" | "full".
+
+[ui.nptab.visualizer_pane]
+enabled = true
+visible = false
+location = "right"
 #
 # type — "spectrum" (default) | "wave"
 # fps — update rate while visible (higher = smoother, more CPU). Default: 30.
@@ -445,11 +526,6 @@ location = "right"
 #   - "#RRGGBB" uses truecolor.
 #   - "0".."255" uses 256-color indices.
 #   (tmux 3.2+). Ratune wraps OSC queries in DCS passthrough when $TMUX is set.
-
-[ui.nptab.visualizer_pane]
-enabled = true
-visible = false
-location = "right"
 type = "spectrum"
 fps = 30
 fft_size = 2048
@@ -478,7 +554,9 @@ colors = ["#7FBBB3", "#A7C080", "#DBBC7F", "#E67E80"]  # everforest blue→green
 # [lyrics] — lyrics fetch source
 # -----------------------------------------------------------------------------
 #
-# source — "lrclib" (default) | "netease" | "subsonic"
+# source — one provider or an ordered fallback list. Default: "lrclib"
+#   Example: source = ["lrclib", "subsonic", "netease"]
+#   The first provider returning lyrics wins; empty/error/timeout tries the next.
 #   lrclib   — query LRCLib (public API; requests only when the lyrics pane is open)
 #   netease  — query NetEase Cloud Music by title and artist (no login required)
 #   subsonic — query your Subsonic server (getLyricsBySongId / getLyrics; no third party)
@@ -491,6 +569,7 @@ source = "subsonic"
 # cache_enabled = false
 # source = "netease"
 # source = "subsonic"
+# source = ["lrclib", "subsonic", "netease"]
 
 # -----------------------------------------------------------------------------
 # [library] — on-disk metadata index + fzf picker
@@ -507,6 +586,16 @@ source = "subsonic"
 #
 # When enabled and a fresh/local index exists, the Browse tab (artists / albums / tracks)
 # is served from this cache instead of per-navigation Subsonic getArtist/getAlbum calls.
+#
+# [library.fzf] — fuzzy picker (legacy: fzf_binary / fzf_args under [library])
+# binary — Executable ("fzf", "sk", …). For skim, ratune appends --bind=ctrl-r:accept(ctrl-r).
+# args   — Picker argv (delimiter, columns, …). Auto --header follows --with-nth unless
+#          you pass your own --header=…
+# [library.fzf.columns] — max TSV field width (terminal columns); 0 = no truncation.
+# [library.fzf.albums] — album picker (Alt+f), one row per album. Shares `binary`.
+#   Fields: 1 album id (hidden), 2 artist, 3 album, 4 year, 5 tracks, 6 total time.
+#   Enter appends the album(s), Ctrl+r replaces the queue. In either picker,
+#   switch_key (default ctrl-s) flips songs ↔ albums (added to --expect).
 
 [library]
 enabled = true
@@ -517,14 +606,10 @@ fetch_artist_parallelism = 4
 navidrome_skip_unchanged_scan = true
 notify_on_forced_index_refresh = true
 
-# [library.fzf] — fuzzy picker (legacy: fzf_binary / fzf_args under [library])
-# binary — Executable ("fzf", "sk", …). For skim, ratune appends --bind=ctrl-r:accept(ctrl-r).
-# args   — Picker argv (delimiter, columns, …). Auto --header follows --with-nth unless
-#          you pass your own --header=…
-# [library.fzf.columns] — max TSV field width (terminal columns); 0 = no truncation.
-
 [library.fzf]
 binary = "fzf"
+# fzf --expect name that flips songs ↔ albums. "" disables. Use fzf names (ctrl-s, alt-a).
+switch_key = "ctrl-s"
 args = [
   "--delimiter=\t",
   "--with-nth=2,3,4,5",
@@ -540,6 +625,24 @@ args = [
 # title = 36
 # duration = 6
 
+[library.fzf.albums]
+args = [
+  "--delimiter=\t",
+  "--with-nth=2,3,4,5,6",
+  "--nth=1,2",
+  "--multi",
+  "--expect=ctrl-r",
+  "--border=rounded",
+  "--prompt=Albums> ",
+]
+
+# [library.fzf.albums.columns]
+# artist = 26
+# album = 40
+# year = 4
+# tracks = 6
+# duration = 8
+
 # -----------------------------------------------------------------------------
 # [cache] — offline streamed audio cache
 # -----------------------------------------------------------------------------
@@ -553,21 +656,10 @@ args = [
 
 [cache]
 enabled = true
-max_size_gb = 30.0
+max_size_gb = 10.0
 cache_starred = false
-cache_starred_albums = true
+cache_starred_albums = false
 cache_starred_parallelism = 2
-
-# [radio] — Internet radio
-#
-# enabled             — Show radio picker (Shift+R) and Now Playing radio pane (default: true)
-# fetch_station_icons — When true (default), download homepage icons for Now Playing
-#                       art if the station has no logo uploaded in Navidrome.
-#                       Set false to avoid outbound HTTP to station websites.
-
-[radio]
-enabled = false
-# fetch_station_icons = true
 
 # -----------------------------------------------------------------------------
 # [scrobble] — Last.fm / Libre.fm + Subsonic play counts
@@ -626,10 +718,10 @@ enabled = false
 #   LASTFM_API_SECRET / LASTFM_SHARED_SECRET / LIBREFM_API_SECRET
 #   LASTFM_SESSION_KEY / LIBREFM_SESSION_KEY
 #
-# scrobble_to_server — When true (default), also call the Subsonic /scrobble REST
-#                      endpoint so Navidrome (etc.) records play counts. Uses the
-#                      local listen threshold (min(50%, 30 s)), independent of
-#                      Last.fm's min(50%, 4 min) rule.
+# scrobble_to_server — When true (default), announce now-playing and also call the
+#                      Subsonic /scrobble REST endpoint so Navidrome (etc.) records
+#                      play counts. Uses the local listen threshold (min(50%, 30 s)),
+#                      independent of Last.fm's min(50%, 4 min) rule.
 
 [scrobble]
 enabled = false
@@ -640,3 +732,27 @@ service = "lastfm"
 # api_secret_command = ""    # optional; checked if api_secret is empty
 # session_key_command = ""   # optional; checked if session_key is empty
 scrobble_to_server = true
+
+# [radio] — Internet radio
+#
+# enabled             — Show radio picker (Shift+R) and Now Playing radio pane (default: true)
+# fetch_station_icons — When true (default), download homepage icons for Now Playing
+#                       art if the station has no logo uploaded in Navidrome.
+#                       Set false to avoid outbound HTTP to station websites.
+
+# [radio]
+# enabled = true
+# fetch_station_icons = true
+
+# -----------------------------------------------------------------------------
+# [server_search] — Subsonic search3 overlay
+# -----------------------------------------------------------------------------
+#
+# Off by default. Enable to search the server via search3 (Browse Ctrl+s).
+# Local library fzf (Ctrl+f) is separate and does not call search3.
+#
+# enabled — Show Browse server-search overlay (default keybind: Ctrl+s). Default: false.
+# Keybind: [keybinds] server_search = "Ctrl+s"  ("" disables the key even when enabled)
+
+# [server_search]
+# enabled = true
