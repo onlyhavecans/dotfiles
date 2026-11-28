@@ -2,6 +2,6 @@
 Type=Application
 Name=Ratune
 Comment=Music player TUI
-Icon=ratune
+Icon=multimedia-audio-player
 TryExec=ratune
 Exec=foot --app-id=ratune ratune
