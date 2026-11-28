@@ -26,7 +26,10 @@ if ! command -v fd &>/dev/null; then
 fi
 
 SEARCH_BASEDIR=$PWD
-for dir in $(fd --hidden --no-ignore --fixed-strings .git --type d --exclude .direnv --exclude gocode --exclude .github); do
+# workmux worktrees live in repo__worktrees/<name> and have a .git file
+mapfile -t worktrees < <(fd --hidden --no-ignore --glob .git --type f --exclude .direnv --exclude gocode | grep '__worktrees/' | xargs -r -n1 dirname | sort)
+
+for dir in $(fd --hidden --no-ignore --fixed-strings .git --type d --exclude .direnv --exclude gocode --exclude .github --exclude '*__worktrees'); do
   LOCAL_DIR=$(realpath "$SEARCH_BASEDIR/$dir..")
   if ! cd "$LOCAL_DIR"; then
     errors+=("Unable to cd to $LOCAL_DIR")
@@ -66,6 +69,12 @@ for dir in $(fd --hidden --no-ignore --fixed-strings .git --type d --exclude .di
 done
 
 echo ""
+echo ""
+header_status_message "Skipped the following worktrees"
+for i in "${worktrees[@]}"; do
+  echo "$SEARCH_BASEDIR/$i"
+done
+
 echo ""
 error_message "The following repos had errors, please check"
 for i in "${errors[@]}"; do
