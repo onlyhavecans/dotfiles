@@ -20,7 +20,7 @@ match.app_id = ["^com\\.obsproject\\.Studio", "^steam_app", "steam"]
 default_output = "Dell Inc. DELL G2725D 4H65S34"
 
 [[window_rule]]
-match.app_id = ["md\\.obsidian\\.Obsidian", "firebotv5", "proton-pass"]
+match.app_id = ["md\\.obsidian\\.Obsidian", "firebotv5"]
 default_output = "Dell Inc. DELL U2715H H7YCC7A60C0S"
 
 [[window_rule]]
@@ -28,5 +28,5 @@ match.app_id = ["feishin", "ratune", "strawberry"]
 default_output = "BOE Display 0x00000144"
 
 [[window_rule]]
-match.app_id = ["md\\.obsidian\\.Obsidian", "signal", "proton-pass", "Todoist"]
+match.app_id = ["md\\.obsidian\\.Obsidian", "signal", "proton-pass", "Todoist", "firebotv5"]
 default_scrolling_extent = 0.333
