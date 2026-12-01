@@ -108,7 +108,7 @@ prefix = "s"
 glyph = "world-search"
 global = false
 freeform = true
-exec = "~/bin/s \"{query}\""
+exec = "~/bin/s {query}"
 
 [shell.launcher.dmenu.entry.inbox]
 label = "Inbox"
@@ -116,7 +116,7 @@ prefix = "in"
 glyph = "inbox"
 global = false
 freeform = true
-exec = "~/bin/inbox \"{query}\""
+exec = "~/bin/inbox {query}"
 
 [shell.launcher.providers.windows]
 global = true
