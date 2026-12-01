@@ -132,6 +132,7 @@ size = 32
 hardware_cursor = true
 hide_when_typing = true
 hide_timeout_ms = 1000
+follows_focus = true
 
 # ==============================================================================
 # Keybinds
