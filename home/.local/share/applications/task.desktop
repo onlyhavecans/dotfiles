@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=TaskWarrior
+Comment=Task Manager
+Icon=task-due
+Exec=foot --app-id=TaskWarrior taskwarrior-tui
