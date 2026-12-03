@@ -58,6 +58,7 @@ abbr --add nv nvim
 abbr --add o "pass-cli run --"
 abbr --add tree "eza --tree"
 abbr --add t tomat
+abbr --add tt taskwarrior-tui
 
 # pretty things
 abbr --add --position anywhere -- --help '--help 2>&1 | bat --language=help --plain'

@@ -1,0 +1,38 @@
+# Taskwarrior configuration. See 'man taskrc'.
+data.location=~/.local/share/task
+news.version=3.6.0
+search.case.sensitive=0
+
+# taskwarrior-tui drops the first context when the header has no dashed line.
+fontunderline=off
+
+# Sync. The client ID and the encryption secret are in the secrets repo.
+sync.server.url=https://taskchampion.squirrels.services
+include ~/.config/task/secrets.rc
+
+# Estimate in pomodoros.
+uda.estimate.type=string
+uda.estimate.label=Est
+uda.estimate.values=4,3,2,1
+
+# Contexts. 'personal' has no write filter: new tasks stay in the inbox (no project).
+context.work.read=project:dnsimple
+context.work.write=project:dnsimple
+context.personal.read=project.not:dnsimple
+
+# Reports. The 'waiting' tag marks tasks that wait on another person.
+report.next.filter=+PENDING -WAITING -waiting limit:page
+report.next.columns=id,start.age,entry.age,depends,priority,estimate,project,tags,recur,scheduled.countdown,due.relative,until.remaining,description,urgency
+report.next.labels=ID,Active,Age,Deps,P,Est,Project,Tag,Recur,S,Due,Until,Description,Urg
+
+report.today.description=Scheduled, due today, or overdue
+report.today.filter=+PENDING -WAITING -waiting ( +OVERDUE or +TODAY or scheduled.before:tomorrow )
+report.today.columns=id,estimate,project,scheduled.relative,due.relative,description
+report.today.labels=ID,Est,Project,Sched,Due,Description
+report.today.sort=urgency-
+
+report.stale.description=No date and older than 42 days
+report.stale.filter=+PENDING -WAITING -waiting due.none: scheduled.none: entry.before:now-42d
+report.stale.columns=id,entry.age,project,description
+report.stale.labels=ID,Age,Project,Description
+report.stale.sort=entry+
