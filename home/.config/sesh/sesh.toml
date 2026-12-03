@@ -55,4 +55,12 @@ name = "just test"
 startup_command = "just test"
 
 [[pane]]
+name = "claude"
+startup_command = "claude"
+
+[[pane]]
+name = "pull"
+startup_command = "git pull"
+
+[[pane]]
 name = "cmd"
