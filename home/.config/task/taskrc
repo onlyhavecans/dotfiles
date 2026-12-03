@@ -24,8 +24,8 @@ urgency.user.tag.waiting.coefficient=-10
 
 # Reports. +READY hides tasks that are blocked, or have a future 'wait' or 'scheduled' date.
 report.next.filter=+READY limit:page
-report.next.columns=id,start.age,depends,priority,project,tags,recur,scheduled.countdown,due.relative,until.remaining,estimate,description,urgency
-report.next.labels=ID,Active,Deps,P,Project,Tag,Recur,S,Due,Until,Poms,Description,Urg
+report.next.columns=id,start.age,depends,project,tags,recur,scheduled.countdown,due.relative,until.remaining,estimate,description,urgency
+report.next.labels=ID,Active,Deps,P,Tag,Recur,S,Due,Until,Poms,Description,Urg
 
 report.today.description=Tagged next, active, due today, or overdue
 report.today.filter=+READY ( +next or +ACTIVE or +OVERDUE or +TODAY )
@@ -51,3 +51,73 @@ uda.taskwarrior-tui.task-report.prompt-on-undo=true
 uda.taskwarrior-tui.task-report.prompt-on-delete=true
 uda.taskwarrior-tui.task-report.prompt-on-done=false
 uda.taskwarrior-tui.task-report.info-show=false
+
+# Theme. ANSI colors 0-15 only: the terminal palette is Everforest.
+# 0 bg3, 1 red, 2 green, 3 yellow, 4 blue, 5 purple, 6 aqua, 7 fg, 8 grey.
+color.header=color2
+color.footnote=color8
+color.warning=color3
+color.error=color1
+color.debug=color4
+color.alternate=
+color.label=
+color.label.sort=
+color.active=bold color3
+color.overdue=bold color1
+color.due.today=color1
+color.due=color3
+color.scheduled=color4
+color.recurring=color5
+color.blocked=color8
+color.blocking=bold color3
+color.tag.next=color6
+color.tagged=
+color.completed=color8
+color.deleted=color8
+color.uda.priority.H=
+color.uda.priority.M=
+color.uda.priority.L=
+color.calendar.today=bold color2
+color.calendar.due=color3
+color.calendar.due.today=color1
+color.calendar.overdue=bold color1
+color.calendar.scheduled=color4
+color.calendar.holiday=color5
+color.calendar.weekend=color8
+color.calendar.weeknumber=color8
+color.burndown.done=on color2
+color.burndown.started=on color3
+color.burndown.pending=on color1
+color.history.add=color0 on color4
+color.history.done=color0 on color2
+color.history.delete=color0 on color1
+color.summary.bar=color0 on color2
+color.summary.background=on color0
+color.sync.added=color2
+color.sync.changed=color3
+color.sync.rejected=color1
+color.undo.before=color1
+color.undo.after=color2
+
+uda.taskwarrior-tui.selection.reverse=no
+uda.taskwarrior-tui.selection.bold=yes
+uda.taskwarrior-tui.style.report.selection=on color0
+uda.taskwarrior-tui.style.report.scrollbar=color8
+uda.taskwarrior-tui.style.report.scrollbar.area=color0
+uda.taskwarrior-tui.style.report.completion-pane=color7 on color0
+uda.taskwarrior-tui.style.report.completion-pane-highlight=color0 on color2
+uda.taskwarrior-tui.style.context.active=color0 on bold color2
+uda.taskwarrior-tui.style.calendar.title=color2
+uda.taskwarrior-tui.style.calendar.today=bold color2
+uda.taskwarrior-tui.style.navbar=color7 on color0
+uda.taskwarrior-tui.style.command=color7
+uda.taskwarrior-tui.style.command.error=color1
+uda.taskwarrior-tui.style.title=color2
+uda.taskwarrior-tui.style.title.border=color8
+uda.taskwarrior-tui.style.help.gauge=color2
+
+uda.taskwarrior-tui.shortcuts.1=taskopen
+uda.taskwarrior-tui.keyconfig.shortcut1=o
+
+# Context gets auto set and unset here at the bottom
+context=work
