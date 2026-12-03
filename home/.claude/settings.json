@@ -72,7 +72,7 @@
     "rust-analyzer-lsp@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "ecc@ecc": true
+    "ecc@ecc": false
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
