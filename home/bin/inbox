@@ -8,4 +8,6 @@ if [[ -z $BODY ]]; then
   exit 1
 fi
 
-td add "$BODY"
+# No context: the task stays in the inbox (no project). '--' keeps the text literal.
+task rc.context= add -- "$BODY"
+task sync

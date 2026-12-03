@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Reset the day plan: clear the 'next' tag and the estimate from pending tasks.
+# Active tasks keep both.
+# Usage: task_untag [-n]   (-n: dry run)
+set -euo pipefail
+
+FILTER=(rc.context= +PENDING -ACTIVE '(' +next or estimate.any: ')')
+
+task rc.verbose=nothing "${FILTER[@]}" export | jq -r '.[].description'
+
+[[ ${1:-} == -n ]] && exit
+[[ -n $(task "${FILTER[@]}" _uuids) ]] || exit 0
+task rc.verbose=nothing rc.confirmation=off rc.bulk=0 rc.recurrence.confirmation=no \
+  "${FILTER[@]}" modify -next estimate:

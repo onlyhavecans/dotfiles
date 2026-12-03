@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # inbox-dictate [seconds]
 # Record a short voice note, transcribe it offline with voxtype,
-# and save it to the vault inbox via inbox. Never types into the focused window.
+# and save it to the task inbox via inbox. Never types into the focused window.
 set -euo pipefail
 
 secs="${1:-5}"

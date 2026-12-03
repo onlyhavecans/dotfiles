@@ -7,7 +7,6 @@ search.case.sensitive=0
 fontunderline=off
 
 # Sync. The client ID and the encryption secret are in the secrets repo.
-sync.server.url=https://taskchampion.squirrels.services
 include ~/.config/task/secrets.rc
 
 # Estimate in pomodoros.
@@ -17,22 +16,30 @@ uda.estimate.values=4,3,2,1
 
 # Contexts. 'personal' has no write filter: new tasks stay in the inbox (no project).
 context.work.read=project:dnsimple
-context.work.write=project:dnsimple
 context.personal.read=project.not:dnsimple
 
-# Reports. The 'waiting' tag marks tasks that wait on another person.
-report.next.filter=+PENDING -WAITING -waiting limit:page
+# The 'waiting' tag marks tasks that wait on another person. It sinks them.
+urgency.user.tag.waiting.coefficient=-10
+
+# Reports. +READY hides tasks that are blocked, or have a future 'wait' or 'scheduled' date.
+report.next.filter=+READY limit:page
 report.next.columns=id,start.age,entry.age,depends,priority,estimate,project,tags,recur,scheduled.countdown,due.relative,until.remaining,description,urgency
 report.next.labels=ID,Active,Age,Deps,P,Est,Project,Tag,Recur,S,Due,Until,Description,Urg
 
-report.today.description=Scheduled, due today, or overdue
-report.today.filter=+PENDING -WAITING -waiting ( +OVERDUE or +TODAY or scheduled.before:tomorrow )
-report.today.columns=id,estimate,project,scheduled.relative,due.relative,description
-report.today.labels=ID,Est,Project,Sched,Due,Description
+report.today.description=Tagged next, active, due today, or overdue
+report.today.filter=+READY ( +next or +ACTIVE or +OVERDUE or +TODAY )
+report.today.columns=id,start.age,estimate,project,tags,due.relative,description
+report.today.labels=ID,Active,Est,Project,Tag,Due,Description
 report.today.sort=urgency-
 
-report.stale.description=No date and older than 42 days
-report.stale.filter=+PENDING -WAITING -waiting due.none: scheduled.none: entry.before:now-42d
+report.stale.description=No due date and older than 42 days
+report.stale.filter=+READY due.none: entry.before:now-42d
 report.stale.columns=id,entry.age,project,description
 report.stale.labels=ID,Age,Project,Description
 report.stale.sort=entry+
+
+report.proj.description=Pending, grouped by project
+report.proj.filter=+PENDING -WAITING
+report.proj.columns=id,estimate,project,tags,due.relative,description
+report.proj.labels=ID,Est,Project,Tag,Due,Description
+report.proj.sort=project+/,urgency-

@@ -57,7 +57,8 @@ abbr --add lsusb "cyme --lsusb"
 abbr --add nv nvim
 abbr --add o "pass-cli run --"
 abbr --add tree "eza --tree"
-abbr --add t tomat
+abbr --add t task
+abbr --add to tomat
 abbr --add tt taskwarrior-tui
 
 # pretty things
