@@ -24,13 +24,13 @@ urgency.user.tag.waiting.coefficient=-10
 
 # Reports. +READY hides tasks that are blocked, or have a future 'wait' or 'scheduled' date.
 report.next.filter=+READY limit:page
-report.next.columns=id,start.age,depends,project,tags,recur,scheduled.countdown,due.relative,until.remaining,estimate,description,urgency
-report.next.labels=ID,Active,Deps,P,Tag,Recur,S,Due,Until,Poms,Description,Urg
+report.next.columns=id,start.age,depends,tags,recur,scheduled.countdown,due.relative,until.remaining,estimate,description
+report.next.labels=ID,Active,Deps,Tag,Recur,S,Due,Until,Poms,Description
 
 report.today.description=Tagged next, active, due today, or overdue
 report.today.filter=+READY ( +next or +ACTIVE or +OVERDUE or +TODAY )
-report.today.columns=id,start.age,estimate,project,tags,due.relative,description
-report.today.labels=ID,Active,Est,Project,Tag,Due,Description
+report.today.columns=id,start.age,estimate,tags,due.relative,description
+report.today.labels=ID,Active,Est,Tag,Due,Description
 report.today.sort=urgency-
 
 report.stale.description=No due date and older than 42 days
@@ -51,6 +51,15 @@ uda.taskwarrior-tui.task-report.prompt-on-undo=true
 uda.taskwarrior-tui.task-report.prompt-on-delete=true
 uda.taskwarrior-tui.task-report.prompt-on-done=false
 uda.taskwarrior-tui.task-report.info-show=false
+
+uda.taskwarrior-tui.keyconfig.refresh=R
+uda.taskwarrior-tui.keyconfig.report-menu=r
+
+uda.taskwarrior-tui.shortcuts.1=taskopen
+uda.taskwarrior-tui.keyconfig.shortcut1=o
+
+uda.taskwarrior-tui.background_process=task sync
+uda.taskwarrior-tui.background_process_period=120
 
 # Theme. ANSI colors 0-15 only: the terminal palette is Everforest.
 # 0 bg3, 1 red, 2 green, 3 yellow, 4 blue, 5 purple, 6 aqua, 7 fg, 8 grey.
@@ -115,9 +124,6 @@ uda.taskwarrior-tui.style.command.error=color1
 uda.taskwarrior-tui.style.title=color2
 uda.taskwarrior-tui.style.title.border=color8
 uda.taskwarrior-tui.style.help.gauge=color2
-
-uda.taskwarrior-tui.shortcuts.1=taskopen
-uda.taskwarrior-tui.keyconfig.shortcut1=o
 
 # Context gets auto set and unset here at the bottom
 context=work
