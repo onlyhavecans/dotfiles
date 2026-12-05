@@ -8,7 +8,13 @@ preview_command = "eza --all --git --icons --color=always {}"
 # Sessions
 
 [[session]]
+name = "TaskWarrior"
+alias = "tw"
+startup_command = "taskwarrior-tui"
+
+[[session]]
 name = "Nix cfg"
+alias = "nix"
 path = "~/Code/nixos-skwrls"
 
 [[session]]
