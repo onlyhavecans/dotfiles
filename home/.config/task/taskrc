@@ -14,23 +14,28 @@ uda.estimate.type=string
 uda.estimate.label=Est
 uda.estimate.values=4,3,2,1
 
-# Contexts. 'personal' has no write filter: new tasks stay in the inbox (no project).
-context.work.read=project:dnsimple
-context.work.write=project:dnsimple
-context.personal.read=project.not:dnsimple
+# Area. One per task. A task with no area is in the inbox.
+uda.area.type=string
+uda.area.label=Area
+uda.area.values=personal,music,streaming,dnsimple
+
+# Contexts. 'personal' has no write filter: new tasks stay in the inbox (no area).
+context.work.read=area:dnsimple
+context.work.write=area:dnsimple
+context.personal.read=area:personal
 
 # The 'waiting' tag marks tasks that wait on another person. It sinks them.
 urgency.user.tag.waiting.coefficient=-10
 
 # Reports. +READY hides tasks that are blocked, or have a future 'wait' or 'scheduled' date.
 report.next.filter=+READY limit:page
-report.next.columns=id,start.age,depends,tags,recur,scheduled.countdown,due.relative,until.remaining,estimate,description
-report.next.labels=ID,Active,Deps,Tag,Recur,S,Due,Until,Poms,Description
+report.next.columns=id,start.age,depends,project,tags,recur,scheduled.countdown,due.relative,until.remaining,estimate,description
+report.next.labels=ID,Active,Deps,Proj,Tag,Recur,S,Due,Until,Poms,Description
 
 report.today.description=Tagged next, active, due today, or overdue
 report.today.filter=+READY ( +next or +ACTIVE or +OVERDUE or +TODAY )
-report.today.columns=id,start.age,estimate,tags,due.relative,description
-report.today.labels=ID,Active,Est,Tag,Due,Description
+report.today.columns=id,start.age,estimate,project,tags,due.relative,description
+report.today.labels=ID,Active,Est,Proj,Tag,Due,Description
 report.today.sort=urgency-
 
 report.stale.description=No due date and older than 42 days
@@ -44,6 +49,20 @@ report.proj.filter=+PENDING -WAITING
 report.proj.columns=id,estimate,project,tags,due.relative,description
 report.proj.labels=ID,Est,Project,Tag,Due,Description
 report.proj.sort=project+/,urgency-
+
+report.inbox.description=No area. Ignores the context
+report.inbox.filter=+PENDING area.none:
+report.inbox.context=0
+report.inbox.columns=id,entry.age,description
+report.inbox.labels=ID,Age,Description
+report.inbox.sort=entry+
+
+# The built-in 'waiting' report lists tasks hidden by a 'wait' date, not this tag.
+report.waitingfor.description=Tagged waiting: waits on another person
+report.waitingfor.filter=+PENDING +waiting
+report.waitingfor.columns=id,entry.age,project,due.relative,description
+report.waitingfor.labels=ID,Since,Project,Follow up,Description
+report.waitingfor.sort=due+,entry+
 
 # taskwarrior-tui
 uda.taskwarrior-tui.task-report.looping=false
@@ -124,6 +143,3 @@ uda.taskwarrior-tui.style.command.error=color1
 uda.taskwarrior-tui.style.title=color2
 uda.taskwarrior-tui.style.title.border=color8
 uda.taskwarrior-tui.style.help.gauge=color2
-
-# Context gets auto set and unset here at the bottom
-context=work
