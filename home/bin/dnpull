@@ -29,7 +29,7 @@ SEARCH_BASEDIR=$PWD
 # workmux worktrees live in repo__worktrees/<name> and have a .git file
 mapfile -t worktrees < <(fd --hidden --no-ignore --glob .git --type f --exclude .direnv --exclude gocode | grep '__worktrees/' | xargs -r -n1 dirname | sort)
 
-for dir in $(fd --hidden --no-ignore --fixed-strings .git --type d --exclude .direnv --exclude gocode --exclude .github --exclude '*__worktrees'); do
+for dir in $(fd --hidden --no-ignore --fixed-strings .git --type d --exclude .direnv --exclude gocode --exclude .github --exclude opc --exclude '*__worktrees'); do
   LOCAL_DIR=$(realpath "$SEARCH_BASEDIR/$dir..")
   if ! cd "$LOCAL_DIR"; then
     errors+=("Unable to cd to $LOCAL_DIR")
