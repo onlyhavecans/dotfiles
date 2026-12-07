@@ -15,7 +15,7 @@ files = [
 ]
 
 [include.optional]
-files = ["host.toml", "noctalia.toml"]
+files = ["host.toml", "noctalia.toml", "noctalia-shaders.toml"]
 
 # ==============================================================================
 # General
