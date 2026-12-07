@@ -10,10 +10,20 @@ enable_sounds = true
 [bar.default]
 capsule = true
 background_opacity = 0.75
-start = ["umbriel", "taskbar", "tomat"]
+start = ["taskbar", "group:tasks"]
 center = ["group:metrics1", "media", "group:metrics2"]
-end = ["tray", "privacy", "group:end_status", "clock"]
+end = ["tray", "privacy", "group:umbriel", "group:end_status", "clock"]
 margin_ends = 30
+
+[[bar.default.capsule_group]]
+enabled = true
+id = "tasks"
+members = ["taskwarrior", "tomat"]
+
+[[bar.default.capsule_group]]
+enabled = true
+id = "umbriel"
+members = ["shaders-bar", "umbriel"]
 
 [[bar.default.capsule_group]]
 enabled = true
@@ -62,7 +72,6 @@ up = ["Up", "Ctrl+p"]
 address = "Las Vegas, NV"
 
 [lockscreen]
-grace_period_seconds = 2
 blur_intensity = 0.0
 tint_intensity = 0.0
 wallpaper = "/home/dos/Sync/wallpapers/best-os/wlock.jpg"
@@ -70,8 +79,14 @@ wallpaper = "/home/dos/Sync/wallpapers/best-os/wlock.jpg"
 [nightlight]
 enabled = true
 
+[notification]
+follow_focused_output = true
+
+[osd]
+follow_focused_output = true
+
 [plugins]
-enabled = ["onlyhavecans/tomat", "noctalia/umbriel-companion"]
+enabled = ["onlyhavecans/tomat", "noctalia/umbriel-companion", "asj/task-warrior", "barrulus/umbriel-shaders"]
 
 [[plugins.source]]
 name = "official"
@@ -191,11 +206,17 @@ active_color = "error"
 stat = "ram_pct"
 visualization = "none"
 
+[widget.shaders-bar]
+type = "barrulus/umbriel-shaders:shaders-bar"
+
 [widget.taskbar]
 capsule = false
 icon_scale = 1.05
 group_by_workspace = true
 hide_empty_workspaces = true
+
+[widget.taskwarrior]
+type = "asj/task-warrior:bar"
 
 [widget.tomat]
 color_paused = "secondary"
