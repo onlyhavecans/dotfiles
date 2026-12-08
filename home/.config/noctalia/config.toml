@@ -146,9 +146,7 @@ clipboard_placement = "attached"
 [shell.screenshot]
 annotate = true
 append_mode_suffix = false
-close_on_save = false
 confirm_region = true
-copy_on_close = true
 directory = "~/Pictures/Screenshots"
 save_to_file = true
 skip_annotate_on_copy_save = true
