@@ -1,6 +1,10 @@
 schema_version = 1
 
 [browser]
+chooser_directories_first = true
+chooser_hidden_last = false
+chooser_sort_by = "modified"
+chooser_sort_descending = true
 grid_icon_size = 192
 show_preview = true
 sidebar_width = 160
