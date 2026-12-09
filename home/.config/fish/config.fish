@@ -55,7 +55,7 @@ abbr --add lla "eza -la"
 abbr --add ls eza
 abbr --add lsusb "cyme --lsusb"
 abbr --add nv nvim
-abbr --add o "pass-cli run --"
+abbr --add o "pass-cli run -- "
 abbr --add tree "eza --tree"
 abbr --add t task
 abbr --add to tomat
@@ -83,6 +83,8 @@ abbr --add https xhs
 abbr --add plan "terraform plan -out=tfplan | bat"
 abbr --add tf terraform
 abbr --add wm workmux
+abbr --add wpr "workmux add -p '/ponytail:ponytail-review pr' --pr "
+abbr --add wrm "workmux rm --force"
 
 # Shell In Abbreviations
 abbr --add tp "mosh piper.bunni.biz -- fish --command tm"
