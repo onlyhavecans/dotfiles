@@ -17,7 +17,7 @@ uda.estimate.values=4,3,2,1
 # Area. One per task. A task with no area is in the inbox.
 uda.area.type=string
 uda.area.label=Area
-uda.area.values=personal,music,streaming,dnsimple
+uda.area.values=personal,music,streaming,dnsimple,home
 
 # Value. 'high' is important or project work, 'low' is upkeep that must get done.
 # Goes to timewarrior as a tag (see hooks/on-modify.timewarrior).
@@ -27,10 +27,18 @@ uda.value.values=high,low
 
 hooks.location=~/.config/task/hooks
 
-# Contexts. 'personal' has no write filter: new tasks stay in the inbox (no area).
+# Contexts. 'me' has no write filter: new tasks stay in the inbox (no area).
+context.me.read=( -area:dnsimple and -area.none: )
+context.home.read=area:home
+context.home.write=area:home
+context.music.read=area:music
+context.music.write=area:music
+context.personal.read=area:personal
+context.personal.write=area:personal
+context.streaming.read=area:streaming
+context.streaming.write=area:streaming
 context.work.read=area:dnsimple
 context.work.write=area:dnsimple
-context.personal.read=area:personal
 
 # The 'waiting' tag marks tasks that wait on another person. It sinks them.
 urgency.user.tag.waiting.coefficient=-10
