@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Start and stop timewarrior with the task. Tags: area, project, value, description.
+# Keeps the 'pomo' tag (see timew-pomo) when a pomodoro is in progress.
+set -euo pipefail
+
+read -r old
+read -r new
+echo "$new"
+
+pomo() {
+  [[ $(timew get dom.active) == 1 ]] || return 1
+  for ((i = 1; i <= $(timew get dom.active.tags.count); i++)); do
+    [[ $(timew get "dom.active.tags.$i") == pomo ]] && return 0
+  done
+  return 1
+}
+
+was=$(jq -r '.start // empty' <<<"$old")
+now=$(jq -r '.start // empty' <<<"$new")
+
+if [[ -z $was && -n $now ]]; then
+  mapfile -t tags < <(jq -r '.area, .project, .value, .description | select(.)' <<<"$new")
+  pomo && tags+=(pomo)
+  timew start "${tags[@]}" :yes
+elif [[ -n $was && -z $now ]]; then
+  if pomo; then timew start pomo :yes; else timew stop :yes 2>/dev/null || true; fi
+fi
+# shortcut: edits to an active task do not retag the timew interval; fix with 'timew tag/untag @1' if needed.

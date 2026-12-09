@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Mark pomodoro work phases in timewarrior with the 'pomo' tag.
+# Splits the active interval so only the work phase carries the tag.
+# Usage: timew-pomo on|off
+set -euo pipefail
+
+tags=()
+if [[ $(timew get dom.active) == 1 ]]; then
+  for ((i = 1; i <= $(timew get dom.active.tags.count); i++)); do
+    tags+=("$(timew get "dom.active.tags.$i")")
+  done
+fi
+has_pomo=0
+rest=()
+for t in "${tags[@]}"; do [[ $t == pomo ]] && has_pomo=1 || rest+=("$t"); done
+
+case ${1:-} in
+  on)
+    # on_resume fires in break phases too.
+    [[ ${TOMAT_PHASE:-work} == work ]] || exit 0
+    ((has_pomo)) || timew start "${rest[@]}" pomo
+    ;;
+  off)
+    ((has_pomo)) || exit 0
+    if ((${#rest[@]})); then timew start "${rest[@]}"; else timew stop; fi
+    ;;
+  *) echo "usage: timew-pomo on|off" >&2; exit 2 ;;
+esac

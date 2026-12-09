@@ -87,6 +87,26 @@ long_break = "󱢊"  # Long break phase icon (default: 🏖️)
 # stop = "X"
 
 [hooks]
+# Tag pomodoro work phases in timewarrior.
+[hooks.on_work_start]
+cmd = "/home/dos/bin/timew-pomo"
+args = ["on"]
+[hooks.on_resume]
+cmd = "/home/dos/bin/timew-pomo"
+args = ["on"]
+[hooks.on_work_end]
+cmd = "/home/dos/bin/timew-pomo"
+args = ["off"]
+[hooks.on_pause]
+cmd = "/home/dos/bin/timew-pomo"
+args = ["off"]
+[hooks.on_stop]
+cmd = "/home/dos/bin/timew-pomo"
+args = ["off"]
+[hooks.on_skip]
+cmd = "/home/dos/bin/timew-pomo"
+args = ["off"]
+
 # Execute custom commands on timer events (all optional)
 #
 # Each hook can have these fields:

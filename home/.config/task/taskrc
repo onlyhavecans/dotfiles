@@ -19,6 +19,14 @@ uda.area.type=string
 uda.area.label=Area
 uda.area.values=personal,music,streaming,dnsimple
 
+# Value. 'high' is important or project work, 'low' is upkeep that must get done.
+# Goes to timewarrior as a tag (see hooks/on-modify.timewarrior).
+uda.value.type=string
+uda.value.label=Val
+uda.value.values=high,low
+
+hooks.location=~/.config/task/hooks
+
 # Contexts. 'personal' has no write filter: new tasks stay in the inbox (no area).
 context.work.read=area:dnsimple
 context.work.write=area:dnsimple
