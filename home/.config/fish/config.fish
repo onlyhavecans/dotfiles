@@ -83,7 +83,7 @@ abbr --add https xhs
 abbr --add plan "terraform plan -out=tfplan | bat"
 abbr --add tf terraform
 abbr --add wm workmux
-abbr --add wpr "workmux add -p '/ponytail:ponytail-review pr' --pr"
+abbr --add wpr "workmux add --open-if-exists --prompt '/ponytail:ponytail-review pr' --pr"
 abbr --add wrm "workmux rm --force"
 
 # Shell In Abbreviations
