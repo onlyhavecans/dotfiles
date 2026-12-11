@@ -11,6 +11,7 @@ preview_command = "eza --all --git --icons --color=always {}"
 name = "TaskWarrior"
 alias = "tw"
 startup_command = "taskwarrior-tui"
+path = "~/Documents/Obsidian/Vault"
 
 [[session]]
 name = "Nix cfg"
