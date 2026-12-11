@@ -12,7 +12,7 @@ include ~/.config/task/secrets.rc
 # Estimate in pomodoros.
 uda.estimate.type=string
 uda.estimate.label=Est
-uda.estimate.values=4,3,2,1
+uda.estimate.values=2,1,b
 
 # Area. One per task. A task with no area is in the inbox.
 uda.area.type=string
