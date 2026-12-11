@@ -18,6 +18,12 @@ alias = "nix"
 path = "~/Code/nixos-skwrls"
 
 [[session]]
+name = "DNSimple"
+alias = "dn"
+path = "~/Code/dnsimple"
+startup_command = "claude"
+
+[[session]]
 name = "Dots"
 path = "~/.homesick/repos/dotfiles"
 
@@ -26,10 +32,6 @@ name = "Blog"
 path = "~/Code/ohc.works/squirrels.wtf"
 windows = ["just test"]
 layout = "main-horizontal"
-
-[[session]]
-name = "Incident"
-path = "~/Code/dnsimple"
 
 [[session]]
 name = "Dream"
@@ -46,7 +48,6 @@ layout = "main-horizontal"
 
 [[wildcard]]
 pattern = "~/Code/dnsimple/*"
-startup_command = "claude"
 
 # Windows
 
