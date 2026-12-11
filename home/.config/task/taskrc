@@ -28,7 +28,7 @@ uda.value.values=high,low
 hooks.location=~/.config/task/hooks
 
 # Contexts. 'me' has no write filter: new tasks stay in the inbox (no area).
-context.me.read=( -area:dnsimple and -area.none: )
+context.me.read=( area.not:dnsimple and area.any: )
 context.home.read=area:home
 context.home.write=area:home
 context.music.read=area:music
