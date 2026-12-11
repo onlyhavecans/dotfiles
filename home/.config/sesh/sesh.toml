@@ -49,6 +49,10 @@ layout = "main-horizontal"
 [[wildcard]]
 pattern = "~/Code/dnsimple/*"
 
+[[name_substitution]]
+find = "~/Code/dnsimple/dnsimple-"
+replace = "dn-"
+
 # Windows
 
 [[window]]
