@@ -4,12 +4,13 @@ sort_reverse = true
 sort_dir_first = true
 
 [opener]
+edit-image = [{ run = "gimp %s1", for = "linux", desc = "Edit Image" }]
 set-wallpaper = [{ run = "noctalia msg wallpaper-set %s1", for = "linux", desc = "Set as wallpaper" }]
 upload-zipline = [{ run = "upload %s", for = "linux", desc = "Upload to zipline" }]
 
 [open]
 prepend_rules = [
-  { mime = "image/**", use = ["open", "set-wallpaper", "upload-zipline", "reveal"] },
+  { mime = "image/**", use = ["open", "edit-image", "set-wallpaper", "upload-zipline", "reveal"] },
 ]
 
 [plugin]
