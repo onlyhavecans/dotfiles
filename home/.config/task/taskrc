@@ -50,8 +50,8 @@ report.next.labels=ID,Active,Deps,Proj,Tag,Recur,S,Due,Until,Poms,Description
 
 report.today.description=Tagged next, active, due today, or overdue
 report.today.filter=+READY ( +next or +ACTIVE or +OVERDUE or +TODAY )
-report.today.columns=id,start.age,estimate,project,tags,due.relative,description
-report.today.labels=ID,Active,Est,Proj,Tag,Due,Description
+report.today.columns=id,start.age,estimate,project,due.relative,description
+report.today.labels=ID,Active,Est,Proj,Due,Description
 report.today.sort=urgency-
 
 report.stale.description=No due date and older than 42 days
