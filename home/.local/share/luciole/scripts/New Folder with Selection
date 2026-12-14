@@ -1,0 +1,16 @@
+#!/bin/sh
+# Move the selected items into a new folder in the current pane.
+[ $# -gt 0 ] || exit 0
+name="New Folder With Items"
+dir=$name
+n=2
+# mkdir is the existence check, so there is no race.
+until mkdir "$dir" 2>/dev/null; do
+	[ -e "$dir" ] || exit 1 # mkdir failed for a different reason
+	dir="$name $n"
+	n=$((n + 1))
+done
+mv -- "$@" "$dir"/ || {
+	rmdir "$dir" 2>/dev/null # removes the folder only if nothing moved
+	exit 1
+}
