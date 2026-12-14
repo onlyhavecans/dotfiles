@@ -158,6 +158,7 @@ follows_focus = true
 "Mod+Period" = "spawn noctalia msg bar-toggle"
 "Mod+Escape" = "spawn noctalia msg panel-toggle session"
 "Alt+Tab" = "spawn noctalia msg panel-toggle launcher /win "
+"Mod+A" = { action = "spawn noctalia msg plugin onlyhavecans/taskwarrior:service all add", repeat = false }
 "Mod+N" = "spawn noctalia msg panel-toggle clipboard"
 "Alt+N" = "spawn noctalia msg panel-toggle control-center notification"
 "Mod+Alt+Comma" = "spawn noctalia msg settings-toggle"

@@ -13,7 +13,7 @@ padding: 25 # Defaults to corner_r
 menu:
   - key: /
     desc: Inbox
-    cmd: noctalia msg panel-open launcher "/in "
+    cmd: noctalia msg plugin onlyhavecans/taskwarrior:service all add
 
   - key: a
     desc: B[a]cklight

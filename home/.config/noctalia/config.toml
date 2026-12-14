@@ -132,7 +132,7 @@ prefix = "in"
 glyph = "inbox"
 global = false
 freeform = true
-exec = "~/bin/inbox {query}"
+exec = "noctalia msg plugin onlyhavecans/taskwarrior:service all add {query}"
 
 [shell.launcher.providers.windows]
 global = true
