@@ -8,4 +8,5 @@ chooser_sort_descending = true
 grid_icon_size = 192
 show_preview = true
 sidebar_width = 160
+terminal_command = "foot"
 view_mode = "grid"
