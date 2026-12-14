@@ -171,7 +171,7 @@ daemon = false
 # seek_forward        = "Right"
 # seek_backward       = "Left"
 # add_track           = "a"           # browser + playlist overlay (tracks pane): append to queue
-# add_all             = "Shift+a"     # browser + playlist overlay (list pane): append all to queue
+add_all = "Ctrl+a"                # browser + playlist overlay (list pane): append all to queue
 # add_all_replace_album  = "Ctrl+r"   # browser, playlist overlay, favorites: replace queue and play
 # add_all_replace_artist = "Ctrl+Shift+r"  # browser: replace queue with all tracks for artist
 # add_all_prepend     = "Ctrl+Shift+p"     # browser: prepend artist/album tracks
@@ -194,12 +194,12 @@ daemon = false
 # go_to_nowplaying    = "3"
 # quit                = "q"           # close TUI; playback continues if a track is loaded
 # quit_stop           = "Ctrl+q"      # quit TUI and stop the playback daemon; "" disables
-library_fzf = ""               # "" disables fuzzy picker
-library_fzf_albums = "Ctrl+f"  # album picker (one row per album); "" disables
+library_fzf = ""                 # "" disables fuzzy picker
+library_fzf_albums = "Ctrl+f"    # album picker (one row per album); "" disables
 # library_refresh     = "Ctrl+g"      # "" disables; forced refresh if still Ctrl+g
 #                       # If you set library_refresh to Ctrl+r while album replace is also Ctrl+r,
 #                       # the app treats refresh as unset so Ctrl+g default wins.
-# library_index_append_queue = "Ctrl+a"  # append full indexed library to queue (y/n); "" disables
+library_index_append_queue = ""  # append full indexed library to queue (y/n); "" disables
 # connection_check    = "Shift+c"   # ping server and update online/offline mode; "" disables
 # toggle_help         = "i"
 # toggle_dynamic_theme = "t"          # cycles dynamic accent (ignored when theme preset is terminal)
