@@ -1,5 +1,6 @@
 # Taskwarrior configuration. See 'man taskrc'.
 data.location=~/.local/share/task
+hooks.location=~/.config/task/hooks
 news.version=3.6.0
 search.case.sensitive=0
 
@@ -25,18 +26,12 @@ uda.value.type=string
 uda.value.label=Val
 uda.value.values=high,low
 
-hooks.location=~/.config/task/hooks
-
-# Contexts. 'me' has no write filter: new tasks stay in the inbox (no area).
+# Contexts. new tasks stay in the inbox (no area).
 context.me.read=( area.not:dnsimple and area.any: )
 context.home.read=area:home
-context.home.write=area:home
 context.music.read=area:music
-context.music.write=area:music
 context.personal.read=area:personal
-context.personal.write=area:personal
 context.streaming.read=area:streaming
-context.streaming.write=area:streaming
 context.work.read=area:dnsimple
 context.work.write=area:dnsimple
 
@@ -80,6 +75,14 @@ report.waitingfor.columns=id,entry.age,project,due.relative,description
 report.waitingfor.labels=ID,Since,Project,Follow up,Description
 report.waitingfor.sort=due+,entry+
 
+# Tasksh
+uda.reviewed.type=date
+uda.reviewed.label=Reviewed
+report._reviewed.description=Tasksh review report.  Adjust the filter to your needs.
+report._reviewed.columns=uuid
+report._reviewed.sort=reviewed+,modified+
+report._reviewed.filter=( reviewed.none: or reviewed.before:now-6days ) and ( +PENDING or +WAITING )
+
 # taskwarrior-tui
 uda.taskwarrior-tui.task-report.looping=false
 uda.taskwarrior-tui.task-report.prompt-on-undo=true
@@ -93,8 +96,8 @@ uda.taskwarrior-tui.keyconfig.report-menu=r
 uda.taskwarrior-tui.shortcuts.1=taskopen
 uda.taskwarrior-tui.keyconfig.shortcut1=o
 
-uda.taskwarrior-tui.background_process=task sync
-uda.taskwarrior-tui.background_process_period=120
+# uda.taskwarrior-tui.background_process=task sync
+# uda.taskwarrior-tui.background_process_period=120
 
 # Theme. ANSI colors 0-15 only: the terminal palette is Everforest.
 # 0 bg3, 1 red, 2 green, 3 yellow, 4 blue, 5 purple, 6 aqua, 7 fg, 8 grey.
