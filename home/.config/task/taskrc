@@ -27,6 +27,10 @@ uda.value.type=string
 uda.value.label=Val
 uda.value.values=high,low
 
+# URL. The primary link of a task. taskopen opens it.
+uda.url.type=string
+uda.url.label=URL
+
 # Contexts. new tasks stay in the inbox (no area).
 context.me.read=( area.not:dnsimple and area.any: )
 context.home.read=area:home

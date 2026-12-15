@@ -1,0 +1,5 @@
+[Actions]
+# The 'url' UDA of a task. taskopen lists it before the annotations.
+link.target = url
+link.regex = ".*"
+link.command = "xdg-open \"$FILE\""
