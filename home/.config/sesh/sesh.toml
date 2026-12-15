@@ -12,9 +12,15 @@ name = "TaskWarrior"
 alias = "tw"
 startup_command = "taskwarrior-tui"
 path = "~/Documents/Obsidian/Vault"
+zoom = true
 
 [[session]]
-name = "Nix cfg"
+name = "Dotfiles"
+alias = "dot"
+path = "~/.homesick/repos/dotfiles"
+
+[[session]]
+name = "NixOS Configuration"
 alias = "nix"
 path = "~/Code/nixos-skwrls"
 
@@ -23,10 +29,7 @@ name = "DNSimple"
 alias = "dn"
 path = "~/Code/dnsimple"
 startup_command = "claude"
-
-[[session]]
-name = "Dots"
-path = "~/.homesick/repos/dotfiles"
+windows = ["dn-home"]
 
 [[session]]
 name = "Blog"
@@ -37,7 +40,7 @@ layout = "main-horizontal"
 [[session]]
 name = "Dream"
 path = "~/Sync/muck"
-startup_command = "tmux rename-window 🐰"
+startup_command = "./run"
 
 [[session]]
 name = "Flex"
@@ -59,6 +62,10 @@ replace = "dn-"
 [[window]]
 name = "just test"
 startup_script = "just test"
+
+[[window]]
+name = "dn-home"
+path = "~/.homesick/repos/dnsimple"
 
 # Panes
 
