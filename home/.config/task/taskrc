@@ -3,7 +3,7 @@ data.location=~/.local/share/task
 hooks.location=~/.config/task/hooks
 news.version=3.6.0
 search.case.sensitive=0
-reoccurance=0 # only re-enable this on one system
+recurrence=0 # only re-enable this on one system
 
 # taskwarrior-tui drops the first context when the header has no dashed line.
 fontunderline=off
