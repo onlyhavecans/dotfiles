@@ -80,8 +80,7 @@ abbr --add c claude
 abbr --add cc "claude --continue"
 abbr --add http xh
 abbr --add https xhs
-abbr --add plan "terraform plan -out=tfplan | bat"
-abbr --add tf terraform
+abbr --add plan "tofu plan -out=tfplan | bat"
 abbr --add wm workmux
 abbr --add wpr "workmux add --open-if-exists --prompt '/ponytail:ponytail-review pr' --pr"
 abbr --add wrm "workmux rm --force"
