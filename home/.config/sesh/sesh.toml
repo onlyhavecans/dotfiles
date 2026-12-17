@@ -1,23 +1,33 @@
 #:schema https://github.com/joshmedeski/sesh/raw/main/sesh.schema.json
 
-sort_order = ["tmux", "config", "zoxide"]
+sort_order = ["tmux", "config", "work", "ohc", "zoxide"]
 
 [default_session]
 preview_command = "eza --all --git --icons --color=always {}"
 
-# Sessions
+[[source]]
+name = "work"
+list_command = "find ~/Code/dnsimple -mindepth 1 -maxdepth 1 -type d | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
 
+[[source]]
+name = "ohc"
+list_command = "find ~/Code/ohc.works -mindepth 1 -maxdepth 1 -type d | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
+
+[icons.work]
+icon = "󰇖"
+color = "cyan"
+
+[icons.ohc]
+icon = ""
+color = "magenta"
+
+# Sessions
 [[session]]
 name = "TaskWarrior"
 alias = "tw"
-startup_command = "taskwarrior-tui"
 path = "~/Documents/Obsidian/Vault"
+startup_command = "taskwarrior-tui"
 zoom = true
-
-[[session]]
-name = "Dotfiles"
-alias = "dot"
-path = "~/.homesick/repos/dotfiles"
 
 [[session]]
 name = "NixOS Configuration"
@@ -25,16 +35,22 @@ alias = "nix"
 path = "~/Code/nixos-skwrls"
 
 [[session]]
+name = "Dotfiles"
+alias = "dot"
+path = "~/.homesick/repos/dotfiles"
+
+[[session]]
 name = "DNSimple"
 alias = "dn"
 path = "~/Code/dnsimple"
 startup_command = "claude"
+zoom = true
 windows = ["dn-home"]
 
 [[session]]
 name = "Blog"
 path = "~/Code/ohc.works/squirrels.wtf"
-windows = ["just test"]
+panes = ["just test"]
 layout = "main-horizontal"
 
 [[session]]
@@ -49,9 +65,6 @@ panes = ["cmd"]
 layout = "main-horizontal"
 
 # Wilin out
-
-[[wildcard]]
-pattern = "~/Code/dnsimple/*"
 
 [[name_substitution]]
 find = "~/Code/dnsimple/dnsimple-"
