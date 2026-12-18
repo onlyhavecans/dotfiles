@@ -1,7 +1,7 @@
 [user]
 	name = Amelia Aronsohn
 	email = squirrel@wearing.black
-	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIt6HyHyorU0Sjf0gequdqfICkRwSXjtY24LRDsB02Tg
+	signingkey = key::ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBOpZdRIf1zSI+okAwqlDtW76S1J4LilmaaoPp3J3a/LTc+yko6qJOe9FZPZNJzKZ+kT+Ea5xTrdrnp1OlIu9Ou/zMdVcDFgKXrvxB6C8nOuhHoJELtlb0gup23GHChUf+g==
 [core]
 	excludesfile = ~/.config/git/ignore
 	editor = nvim
