@@ -11,7 +11,7 @@ enable_sounds = true
 capsule = true
 background_opacity = 0.75
 start = ["taskbar", "group:tasks"]
-center = ["group:metrics1", "media", "group:metrics2"]
+center = ["group:metrics1", "active_window", "group:metrics2"]
 end = ["tray", "privacy", "group:umbriel", "group:end_status", "clock"]
 margin_ends = 30
 
