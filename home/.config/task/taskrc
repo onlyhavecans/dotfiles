@@ -101,8 +101,8 @@ uda.taskwarrior-tui.keyconfig.report-menu=r
 uda.taskwarrior-tui.shortcuts.1=taskopen
 uda.taskwarrior-tui.keyconfig.shortcut1=o
 
-# uda.taskwarrior-tui.background_process=task sync
-# uda.taskwarrior-tui.background_process_period=120
+uda.taskwarrior-tui.background_process=task sync
+uda.taskwarrior-tui.background_process_period=120
 
 # Theme. ANSI colors 0-15 only: the terminal palette is Everforest.
 # 0 bg3, 1 red, 2 green, 3 yellow, 4 blue, 5 purple, 6 aqua, 7 fg, 8 grey.
