@@ -4,8 +4,17 @@ agent: claude
 panes:
   - command: <agent>
     focus: true
+    zoom: true
   - split: vertical
     size: 20
+notifications:
+  desktop: [waiting, done]
+  delay_seconds: 1
+files:
+  copy:
+    - .env
+    - .envrc
+    - .op.env
 
 # Status icon lives in tmux/bar.conf window formats.
 status_format: false
