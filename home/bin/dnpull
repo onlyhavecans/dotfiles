@@ -36,6 +36,9 @@ for dir in $(fd --hidden --no-ignore --fixed-strings .git --type d --exclude .di
     continue
   fi
 
+  header_status_message "Pruning worktrees $PWD"
+  git worktree prune -v
+
   header_status_message "Updating $PWD"
 
   status_message "Verifying we have an origin remote"
