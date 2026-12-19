@@ -1,17 +1,23 @@
 #:schema https://github.com/joshmedeski/sesh/raw/main/sesh.schema.json
 
-sort_order = ["tmux", "config", "work", "ohc", "zoxide"]
+sort_order = [
+  "tmux",
+  "config",
+  "ohc",
+  "work",
+  "zoxide",
+]
 
 [default_session]
 preview_command = "eza --all --git --icons --color=always {}"
 
 [[source]]
 name = "work"
-list_command = "find ~/Code/dnsimple -mindepth 1 -maxdepth 1 -type d | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
+list_command = "fd .git ~/Code/dnsimple --maxdepth 3 --hidden --no-ignore --exact --type d --prune -x realpath {}/.. | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
 
 [[source]]
 name = "ohc"
-list_command = "find ~/Code/ohc.works -mindepth 1 -maxdepth 1 -type d | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
+list_command = "fd .git ~/Code/ohc.works --maxdepth 3 --hidden --no-ignore --exact --type d --prune -x realpath {}/.. | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
 
 [icons.work]
 icon = "󰇖"
