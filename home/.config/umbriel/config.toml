@@ -299,9 +299,9 @@ default_position = { x = 150, y = 150, anchor = "top_right" }
 default_focused = false
 default_pinned = true
 
-[[window_rule]]
-match.is_floating = true
-title_bar = "on"
+# [[window_rule]]
+# match.is_floating = true
+# title_bar = "on"
 
 [[window_rule]]
 match.app_id = "^com\\.obsproject\\.Studio$"
