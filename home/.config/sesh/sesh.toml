@@ -13,11 +13,11 @@ preview_command = "eza --all --git --icons --color=always {}"
 
 [[source]]
 name = "work"
-list_command = "fd .git ~/Code/dnsimple --maxdepth 3 --hidden --no-ignore --exact --type d --prune -x realpath {}/.. | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
+list_command = "fd .git ~/Code/dnsimple --maxdepth 3 --hidden --no-ignore --exact --type d --prune --format '{//}' | jq -Rn '[inputs | {name: (split(\"/\") | last), path: .}]'"
 
 [[source]]
 name = "ohc"
-list_command = "fd .git ~/Code/ohc.works --maxdepth 3 --hidden --no-ignore --exact --type d --prune -x realpath {}/.. | jq -R '{name: (split(\"/\") | last), path: .}' | jq -s ."
+list_command = "fd .git ~/Code/ohc.works --maxdepth 3 --hidden --no-ignore --exact --type d --prune --format '{//}' | jq -Rn '[inputs | {name: (split(\"/\") | last), path: .}]'"
 
 [icons.work]
 icon = "󰇖"
