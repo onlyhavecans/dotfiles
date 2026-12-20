@@ -39,6 +39,9 @@ done
 status_message "Firebot"
 launch_app firebot
 
+status_message "Chatterino"
+launch_app chatterino
+
 status_message "Discord"
 launch_app discord
 
