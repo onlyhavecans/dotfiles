@@ -33,6 +33,9 @@ matches:
   - trigger: "xeye"
     replace: "88vv88"
 
+  - trigger: "xbottom"
+    replace: "🥺👉👈"
+
   - trigger: "xcheer"
     replace: "Excuse me? This is not a cheerocricy, I am the cheertator, I make the cheercisions around here and I will deal wth the cheeronquinces. Yea, now if there are no more cheeruptions we can cheertinue."
 
