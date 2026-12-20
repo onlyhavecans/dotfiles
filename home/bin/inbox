@@ -4,8 +4,8 @@ set -euo pipefail
 BODY=$*
 
 if [[ -z $BODY ]]; then
-  echo "usage: inbox <text>" >&2
-  exit 1
+  task rc.context= inbox
+  exit 0
 fi
 
 # No context: the task stays in the inbox (no project). '--' keeps the text literal.
