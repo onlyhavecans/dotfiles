@@ -80,6 +80,13 @@ report.waitingfor.columns=id,entry.age,project,due.relative,description
 report.waitingfor.labels=ID,Since,Project,Follow up,Description
 report.waitingfor.sort=due+,entry+
 
+# 'sow' and 'sopw' are Monday-based, so the filter counts from the next Sunday.
+report.lastweek.description=Completed last week, Sunday to Saturday
+report.lastweek.filter=status:completed end>=sunday-14d end<sunday-7d
+report.lastweek.columns=end,area,project,description.count
+report.lastweek.labels=Done,Area,Project,Description
+report.lastweek.sort=area+,project+,end+
+
 # Tasksh
 uda.reviewed.type=date
 uda.reviewed.label=Reviewed
