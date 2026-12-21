@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# List the active Obsidian projects that have no ready task in Taskwarrior.
+# A project note without a 'task-project' value is not checked.
+set -euo pipefail
+
+NOTES=~/Documents/Obsidian/Vault/notes
+
+grep -lx -- '  - project/inprogress' "$NOTES"/*.md |
+  xargs -rd '\n' grep -h '^task-project: .' |
+  while read -r _ project; do
+    count=$(task rc.context= rc.verbose=nothing "project:$project" +READY -waiting count </dev/null)
+    [[ $count -ne 0 ]] || echo "$project"
+  done
