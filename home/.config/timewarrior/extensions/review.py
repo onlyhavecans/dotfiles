@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Weekly review: time by area and value, pomodoro share, best hours.
+"""Weekly review: time by area and value, best hours.
 Usage: timew review [:week | range]
-Tags: an area, 'high' or 'low', and 'pomo' for pomodoro work phases."""
+Tags: an area, and 'high' or 'low'."""
 import json
 import sys
 from collections import defaultdict
@@ -22,7 +22,6 @@ def ts(s):
 
 
 area_val = defaultdict(lambda: defaultdict(float))  # area -> value -> hours
-pomo = defaultdict(float)  # value -> hours
 hour_all = defaultdict(float)
 hour_high = defaultdict(float)
 now = datetime.now().astimezone()
@@ -35,8 +34,6 @@ for iv in intervals:
     end = ts(iv["end"]) if "end" in iv else now
     hours = (end - start).total_seconds() / 3600
     area_val[area][value] += hours
-    if "pomo" in tags:
-        pomo[value] += hours
     # Split by clock hour for the best-hours table.
     t = start
     while t < end:
@@ -62,10 +59,6 @@ if not all_h:
     sys.exit()
 
 print(f"\nhigh : low      {tot['high']:.1f} : {tot['low']:.1f}")
-share = f"pomo share      {sum(pomo.values()) / all_h:.0%} of all"
-if tot["high"]:
-    share += f", {pomo['high'] / tot['high']:.0%} of high"
-print(share)
 
 print("\nhour   all  high")
 for h in sorted(hour_all):
