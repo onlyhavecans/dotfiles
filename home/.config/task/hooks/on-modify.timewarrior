@@ -10,7 +10,7 @@ was=$(jq -r '.start // empty' <<<"$old")
 now=$(jq -r '.start // empty' <<<"$new")
 
 if [[ -z $was && -n $now ]]; then
-  mapfile -t tags < <(jq -r '.area, .project, .value, .description | select(.)' <<<"$new")
+  mapfile -t tags < <(jq -r '.area, .project, (.value // "high"), .description | select(.)' <<<"$new")
   timew start "${tags[@]}" :yes
 elif [[ -n $was && -z $now ]]; then
   timew stop :yes 2>/dev/null || true
