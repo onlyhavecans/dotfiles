@@ -86,6 +86,11 @@ fi
 # App & plugin updates
 ##
 
+if command_exists task; then
+  status_message "[task] Sync tasks"
+  task sync
+fi
+
 if command_exists tldr; then
   status_message "[tldr] Updating tldr library"
   tldr --update
