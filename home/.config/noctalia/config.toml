@@ -51,6 +51,8 @@ enabled = false
 
 [hooks]
 shutting_down = "noctalia msg clipboard-clear"
+# A locked screen is not work time. Start the task again after the unlock.
+session_locked = "timew stop"
 
 [idle]
 behavior_order = ["lock", "screen-off", "suspend"]
