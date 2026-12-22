@@ -225,7 +225,6 @@ type = "onlyhavecans/timewarrior:bar"
 [widget.tomat]
 color_paused = "secondary"
 glyph_work = "headphones-filled"
-scale = 1.5
 type = "onlyhavecans/tomat:bar"
 
 [widget.umbriel]
