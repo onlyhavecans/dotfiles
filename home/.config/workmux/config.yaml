@@ -11,7 +11,7 @@ notifications:
   desktop: [waiting, done]
   delay_seconds: 1
 post_create:
-  - direnv allow .
+  - "[ ! -f .envrc ] || direnv allow ."
 files:
   symlink:
     - .env
