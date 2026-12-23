@@ -146,6 +146,7 @@ follows_focus = true
 "Mod+Return" = { action = "spawn foot ~/bin/tm", repeat = false }
 "Mod+Alt+Return" = { action = "spawn foot", repeat = false }
 "Mod+Y" = { action = "spawn foot yazi", repeat = false }
+"Mod+Alt+Y" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+Alt+B" = { action = "spawn firefox --private-window", repeat = false }
 "Alt+Period" = { action = "spawn voxtype record toggle", repeat = false }
