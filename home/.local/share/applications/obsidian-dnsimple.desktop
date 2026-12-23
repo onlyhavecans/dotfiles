@@ -4,4 +4,4 @@ Name=Obsidian DNSimple
 Comment=Work notes
 Icon=md.obsidian.Obsidian
 TryExec=obsidian
-Exec=xdg-open "obsidian://open?vault=DNSimple"
+Exec=xdg-open "obsidian://open?vault=obsidian-dnsimple"
