@@ -1,1 +1,4 @@
 *.bak
+
+# claude.ai skills that Claude Code downloads
+/claude-skills/synced/
