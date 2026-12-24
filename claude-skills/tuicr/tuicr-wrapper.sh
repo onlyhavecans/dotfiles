@@ -117,9 +117,6 @@ launch_tuicr_pane() {
   # Set pane size in lines (not percentage, to work without TTY)
   split_args+=(-l "$pane_lines")
 
-  # Change to target directory
-  split_args+=(-c "$target_dir")
-
   log_info "Launching tuicr in $TUICR_PANE_POSITION pane of $caller_pane (${pane_lines} lines, ${TUICR_PANE_SIZE}%)"
   log_info "Directory: $target_dir"
 
@@ -140,11 +137,17 @@ launch_tuicr_pane() {
     log_warn "tuicr --stdout not supported, output will be copied to clipboard"
   fi
 
+  # bash, not the default shell: %q can emit non-POSIX $'...' forms.
+  # No -c "$target_dir": tmux expands formats such as #(...) in it.
+  local quoted_dir
+  printf -v quoted_dir '%q' "$target_dir"
+  local pane_script="cd $quoted_dir && $tuicr_cmd; tmux wait-for -S '$wait_channel'"
+
   # Create the split pane with tuicr, signal when done
   # Use -d to not switch, -P to print pane info so we can capture the ID
   local new_pane_id
   new_pane_id=$(tmux split-window -d -P -F '#{pane_id}' -t "$caller_pane" "${split_args[@]}" \
-    "cd '$target_dir' && $tuicr_cmd; tmux wait-for -S '$wait_channel'")
+    bash -c "$pane_script")
 
   # Focus the new pane only when the caller already has focus in its window.
   # If the human is working in another pane, leave them alone — they will
