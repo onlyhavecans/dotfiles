@@ -52,7 +52,11 @@ enabled = false
 [hooks]
 shutting_down = "noctalia msg clipboard-clear"
 # A locked screen is not work time. Start the task again after the unlock.
-session_locked = "timew stop"
+# 'timew stop' is for time that has no task.
+session_locked = [
+  "task rc.context= rc.confirmation=off rc.bulk=0 +ACTIVE stop",
+  "timew stop",
+]
 
 [idle]
 behavior_order = ["lock", "screen-off", "suspend"]
@@ -134,7 +138,7 @@ prefix = "in"
 glyph = "inbox"
 global = false
 freeform = true
-exec = "noctalia msg plugin onlyhavecans/taskwarrior:service all add {query}"
+exec = "~/bin/inbox {query}"
 
 [shell.launcher.providers.windows]
 global = true
