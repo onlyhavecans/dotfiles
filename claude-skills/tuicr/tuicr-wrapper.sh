@@ -83,7 +83,15 @@ check_tuicr_running() {
   if [[ -z "$caller_pane" ]]; then
     caller_pane=$(tmux display-message -p '#{pane_id}')
   fi
-  tmux list-panes -t "$caller_pane" -F '#{pane_current_command}' 2>/dev/null | grep -q '^tuicr$'
+  # Not #{pane_current_command}: it reports the shell that launched tuicr.
+  local pane_tty
+  while read -r pane_tty; do
+    # macOS ps prints the full path in comm
+    if ps -t "${pane_tty#/dev/}" -o comm= 2>/dev/null | grep -qE '(^|/)tuicr$'; then
+      return 0
+    fi
+  done < <(tmux list-panes -t "$caller_pane" -F '#{pane_tty}' 2>/dev/null)
+  return 1
 }
 
 launch_tuicr_pane() {
