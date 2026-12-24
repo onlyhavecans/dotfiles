@@ -12,6 +12,7 @@
     ],
     "defaultMode": "auto"
   },
+  "model": "claude-opus-5-6",
   "hooks": {
     "Notification": [
       {
@@ -72,7 +73,8 @@
     "rust-analyzer-lsp@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "cc-plugin-you-should-know@builtin": true
+    "cc-plugin-you-should-know@builtin": true,
+    "claude-md-management@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -102,5 +104,10 @@
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "medium"
+    }
+  }
 }

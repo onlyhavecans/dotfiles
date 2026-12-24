@@ -2,15 +2,13 @@
 
 ## Communication Style
 
-- Be concise in responses
-- Write comments and documentation in Simplified Technical English
-- Lead with working code; keep prose minimal
+- Lead with working code
 - Keep code comments trim and to the point; avoid narrative comments or explaining historical state
 - Follow commit conventions of the repo; If recent commits are inconsistant ask before committing
 
 ## Preferred Tools
 
-- Terminal: tmux with workmux. Use the `workmux` skill to spawn agents I can watch and track.
+- Terminal: tmux with workmux. Use the `worktrees` skill to open worktrees and to spawn agents I can watch and track.
 - Use `fj` [forgejo-cli](https://codeberg.org/forgejo-contrib/forgejo-cli) for managing prs on the onlyhavecans.works forgejo instance
 - Use `gh` for all github based repos
 

@@ -129,7 +129,7 @@ When rules conflict, resolve them in this order (Beck's rules of simple design):
 
 ## 10. Refactoring discipline
 
-1. **Make it work, then make it right, and don't stop at "works".** Working code is a first draft, even when you designed it carefully. After the tests first pass, do a separate review pass: re-read the whole unit as a newcomer would, and check it against rules 1.10 (names for concepts), 2.1 (split or merge functions), 2.10 (simple control flow) and 8.2 (no state kept in step). Fix what you find, re-running the tests after each change, or state what you checked and why nothing needed changing. Stop when you would be happy to hand the unit to a maintainer. "I wrote it clean the first time" is not a review.
+1. **Make it work, then make it right, and don't stop at "works".** Working code is a first draft. After the tests first pass, do the review pass in "Required step" at the top. Stop when you would be happy to hand the unit to a maintainer.
 2. **Get tests in place before refactoring.** If the code you're about to restructure lacks coverage, add characterisation tests first.
 3. **Small, behaviour-preserving steps, never a big-bang rewrite.** Run the tests after each step, and run *every* suite (unit, integration, acceptance), because each one pins down different behaviour. Expect later steps to undo earlier ones; that's normal.
 4. **Migrate in parallel.** Add the new structure beside the old one, move callers over one at a time, then delete the old one once nothing uses it.

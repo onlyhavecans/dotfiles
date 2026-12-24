@@ -1,6 +1,6 @@
 ---
 name: sesh
-description: Use when starting work in a terminal session — opening a project or directory, connecting to a session by name, cloning a repo to work in, or running a command or coding agent somewhere other than the current shell. Sesh resolves names and directories to sessions across tmux, zoxide, config, and tmuxinator. Use instead of `tmux new-session`, `tmux new-window`, `tmux attach`, `tmux send-keys`, or their Rex equivalents (`rex new`, `rex window new`, `rex send`).
+description: Use when starting work in a terminal session — opening a project or directory, connecting to a session by name, cloning a repo to work in, or running a command or coding agent somewhere other than the current shell. Sesh resolves names and directories to sessions across tmux, zoxide, config, and tmuxinator. Use instead of `tmux new-session`, `tmux new-window`, `tmux attach`, `tmux send-keys`, or their Rex equivalents (`rex new`, `rex window new`, `rex send`). For git worktrees, use the `worktrees` skill.
 ---
 
 # Starting work with sesh
@@ -131,25 +131,17 @@ With no `-t`, the target is the attached session. Outside a multiplexer that fai
 
 ## Fanning out across issues
 
-To start several GitHub issues at once, give each its own worktree session with an agent already
-working on it — one `sesh worktree connect` per issue:
+Worktrees belong to `workmux`, not sesh. Don't use `sesh worktree connect`. To start several
+GitHub issues at once, run one `workmux add` per issue from the target repository. Each gets its
+own worktree with an agent already working on it:
 
 ```bash
-sesh worktree connect -r <org/repo> <n> --background -c 'claude "<prompt for issue n>"'
+workmux add issue-123 -b -p "Implement #123. Read it with gh issue view 123 --repo <org/repo>."
+workmux add issue-127 -b -p "Implement #127. Read it with gh issue view 127 --repo <org/repo>."
 ```
 
-`sesh worktree connect` creates or reuses the issue's worktree session as usual (its configured
-startup command still runs on a cold start), then runs `-c` in a new window named after the
-program — `claude`. That window is always new, so a second run never types into a running agent.
-`--background` keeps the user where they are, so the commands can run back to back.
-
-```bash
-sesh worktree connect -r joshmedeski/sesh 123 --background -c 'claude "Implement #123. Read it with gh issue view 123 --repo joshmedeski/sesh."'
-sesh worktree connect -r joshmedeski/sesh 127 --background -c 'claude "Implement #127. Read it with gh issue view 127 --repo joshmedeski/sesh."'
-sesh worktree connect -r joshmedeski/sesh 184 --background -c 'claude "Implement #184. Read it with gh issue view 184 --repo joshmedeski/sesh."'
-```
-
-Write a prompt per issue that names the issue number and repo and how to read it.
+`-b` keeps the user where they are, so the commands can run back to back. Write a prompt per issue
+that names the issue number and repo and how to read it. See the `worktrees` skill for the rest.
 
 **Which issues:**
 
@@ -169,14 +161,14 @@ wrong when it's a background step.
 | Situation | Flag |
 |---|---|
 | The user asked for this and wants to land there | *(default)* |
-| Background work; leave them where they are | `-b` (connect, mkdir, clone, windows), `--background` (worktrees) |
+| Background work; leave them where they are | `-b` |
 | Triggered from outside tmux — hotkey, script, another app | `-s` |
 | The user is done with the current session (asked and said yes) | `-k` |
 
 ### Replacing the current session
 
-Every command that moves the user to a session (`sesh connect`, `sesh mkdir`, `sesh clone`,
-`sesh worktree connect`) takes `-k` / `--kill-current`, which kills the session they were in once
+Every command that moves the user to a session (`sesh connect`, `sesh mkdir`, `sesh clone`)
+takes `-k` / `--kill-current`, which kills the session they were in once
 the switch succeeds.
 
 **Ask every time** before running one of those commands from inside a session and moving the user:
@@ -192,8 +184,7 @@ Don't ask, and never pass `-k`, when:
 
 `-b` / `--background` creates the window without selecting it or moving the client. Prefer it for
 anything the user didn't explicitly ask to be taken to. `sesh connect -b`, `sesh mkdir -b`, and
-`sesh clone -b` create the session and print its name. `sesh worktree connect` takes
-`--background` (its `-b` is `--browser`).
+`sesh clone -b` create the session and print its name.
 
 ## Finding the right target
 
@@ -253,13 +244,6 @@ sesh window connect [name|directory]   Select a window, creating it if it doesn'
 sesh window list                       List the windows of a session
   -t, --target <session>   Target session (default: current attached session)
   -j, --json               Output as json
-
-sesh worktree connect <number>         Connect to the worktree session for an issue/PR
-  -r, --repo <org/repo>    Target repo (default: detect from cwd)
-  -c, --command <cmd>      Run in a new window named after its program
-      --background         Create without attaching or switching the client
-  -s, --switch             Switch the client rather than attach
-  -k, --kill-current       Kill the current session after switching
 
 sesh list                              List sessions from all sources
   -j, --json               Output as json

@@ -224,7 +224,7 @@ tuicr review add --repo /path/to/repo --session <slug> \
   --line 42 \
   --side new \
   --type issue \
-  --username "Codex" \
+  --username "Claude" \
   "Handle the empty case here."
 ```
 
@@ -232,7 +232,7 @@ tuicr review add --repo /path/to/repo --session <slug> \
 tuicr review add --repo /path/to/repo --session <slug> \
   --target-file src/main.rs \
   --type suggestion \
-  --username "Codex" \
+  --username "Claude" \
   "Consider splitting this file-level concern into a helper."
 ```
 
@@ -246,7 +246,7 @@ For structured input, use `--input` with literal JSON, `@path/to/file.json`, or
 `file`, not `path`. `target.type` is inferred from the fields present:
 
 ```bash
-tuicr review add --session <slug> --username "Codex" --input \
+tuicr review add --session <slug> --username "Claude" --input \
   '{"file":"src/main.rs","line":42,"side":"new","comment_type":"issue","content":"Handle the empty case."}'
 ```
 
@@ -257,9 +257,10 @@ never renders — invisible to the user, successful-looking to you. Re-read
 your comments from the user's, and keep the returned `id`s to identify the exact
 comments in later reads.
 
-## Legacy Export Output
+## Exported Review Output
 
-Older wrapper-driven flows may emit:
+When tuicr supports `--stdout`, the tmux, Zellij, and Herdr wrappers print the
+review the user exported between these markers:
 
 ```text
 === TUICR INSTRUCTIONS ===
