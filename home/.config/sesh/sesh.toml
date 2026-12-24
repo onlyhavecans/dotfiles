@@ -29,13 +29,6 @@ color = "magenta"
 
 # Sessions
 [[session]]
-name = "TaskWarrior"
-alias = "tw"
-path = "~/Documents/Obsidian/Vault"
-startup_command = "taskwarrior-tui"
-zoom = true
-
-[[session]]
 name = "NixOS Configuration"
 alias = "nix"
 path = "~/Code/nixos-skwrls"
@@ -52,6 +45,13 @@ path = "~/Code/dnsimple"
 startup_command = "claude"
 zoom = true
 windows = ["dn-home"]
+
+[[session]]
+name = "TaskWarrior"
+alias = "tw"
+path = "~/Documents/Obsidian/Vault"
+startup_command = "taskwarrior-tui"
+zoom = true
 
 [[session]]
 name = "Blog"
@@ -75,6 +75,11 @@ layout = "main-horizontal"
 [[name_substitution]]
 find = "~/Code/dnsimple/dnsimple-"
 replace = "dn-"
+
+[[wildcard]]
+pattern = "~/Code/ohc.works/websites/*"
+panes = ["just test"]
+layout = "main-horizontal"
 
 # Windows
 
