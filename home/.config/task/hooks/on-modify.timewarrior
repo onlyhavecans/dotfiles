@@ -6,8 +6,10 @@ read -r old
 read -r new
 echo "$new"
 
-was=$(jq -r '.start // empty' <<<"$old")
-now=$(jq -r '.start // empty' <<<"$new")
+# A deleted task keeps its start date, but it is not active.
+active='select(.status != "deleted") | .start // empty'
+was=$(jq -r "$active" <<<"$old")
+now=$(jq -r "$active" <<<"$new")
 
 if [[ -z $was && -n $now ]]; then
   mapfile -t tags < <(jq -r '.area, .project, (.value // "high"), .description | select(.)' <<<"$new")
