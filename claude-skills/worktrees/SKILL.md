@@ -21,6 +21,9 @@ workmux add <branch> -b -P <prompt-file> --parent-session <session>
 - `-P` starts the agent on a prompt file. Use `-p "<text>"` for a one-liner.
 - `--base <branch>` sets the starting point. The default is the branch checked out where you run it.
 - `-o` opens the worktree if it already exists.
+- `-w` moves uncommitted changes out of the current worktree into the new one. Add `-u` for untracked
+  files. It cannot be combined with `--base` or `--pr`. Use it only when the user wants the changes
+  moved.
 
 Run it from the target repo. Name the branch after the task unless the user gave a name.
 
@@ -66,6 +69,11 @@ The new agent cannot see this conversation, so the prompt must stand alone:
 - For an issue, say how to read it: `gh issue view <n>` or `fj issue view <n>`.
 - If the user named a skill, tell the agent to use it.
 
+If the task depends on too much of this conversation to restate, add `--fork` to copy the
+conversation to the new agent. It takes the most recent conversation in the current worktree; use
+`--fork=<session-id>` if several agents share it. Start the prompt with: "You are now in the new
+worktree. Do the task below here. Do not create more worktrees."
+
 Write the prompt from what you already know and let the new agent explore the code. For several
 tasks, create one worktree each, and tell the user which branches you made.
 
@@ -75,7 +83,10 @@ tasks, create one worktree each, and tell the user which branches you made.
 workmux status --all                    # every agent, in worktrees or not
 workmux capture <handle> -n 50          # recent terminal output
 workmux send <handle> "<text>"          # or -f <file>
+workmux send <handle> --wait --timeout 3600 "<text>"   # confirm it landed, wait for done or waiting
+workmux send <handle> --skill <name> "<args>"          # run a skill in that agent's own syntax
 workmux wait <handle>... --any --timeout 3600
+workmux run <handle> -- <command>       # run tests or a build there and stream the output
 ```
 
 Statuses are `working`, `waiting` (needs input) and `done`. `send` refuses an agent that is waiting
