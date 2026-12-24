@@ -137,25 +137,29 @@ launch_tuicr_pane() {
   local use_stdout=false
 
   if tuicr_stdout_supported; then
-    output_file=$(mktemp /tmp/tuicr-output.XXXXXX)
-    tuicr_cmd="$tuicr_cmd --stdout > '$output_file'"
+    output_file=$(mktemp "${TMPDIR:-/tmp}/tuicr-output.XXXXXX")
+    local quoted_output
+    printf -v quoted_output '%q' "$output_file"
+    tuicr_cmd="$tuicr_cmd --stdout > $quoted_output"
     use_stdout=true
     log_info "Using --stdout mode (output will be captured)"
   else
     log_warn "tuicr --stdout not supported, output will be copied to clipboard"
   fi
 
-  # bash, not the default shell: %q can emit non-POSIX $'...' forms.
-  # No -c "$target_dir": tmux expands formats such as #(...) in it.
-  local quoted_dir
-  printf -v quoted_dir '%q' "$target_dir"
-  local pane_script="cd $quoted_dir && $tuicr_cmd; tmux wait-for -S '$wait_channel'"
-
   # Create the split pane with tuicr, signal when done
   # Use -d to not switch, -P to print pane info so we can capture the ID
+  #
+  # cd in the pane instead of tmux -c, which expands formats such as #(...) in
+  # the path. The command goes to tmux as separate arguments, which tmux runs
+  # directly instead of handing one string to its default-shell (often /bin/sh
+  # or fish). That matters because printf %q can emit $'...' forms only bash
+  # parses safely.
+  local quoted_dir
+  printf -v quoted_dir '%q' "$target_dir"
   local new_pane_id
   new_pane_id=$(tmux split-window -d -P -F '#{pane_id}' -t "$caller_pane" "${split_args[@]}" \
-    bash -c "$pane_script")
+    bash -c "cd $quoted_dir && $tuicr_cmd; tmux wait-for -S '$wait_channel'")
 
   # Focus the new pane only when the caller already has focus in its window.
   # If the human is working in another pane, leave them alone — they will
