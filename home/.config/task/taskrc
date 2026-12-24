@@ -31,7 +31,7 @@ uda.value.values=high,low
 uda.url.type=string
 uda.url.label=URL
 
-# Contexts. new tasks stay in the inbox (no area).
+# Contexts. New tasks stay in the inbox (no area), but in the work context they get area:dnsimple.
 context.me.read=( area.not:dnsimple and area.any: )
 context.home.read=area:home
 context.music.read=area:music

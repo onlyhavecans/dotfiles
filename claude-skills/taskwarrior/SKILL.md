@@ -97,15 +97,14 @@ These go after `task rc.context= rc.confirmation=0 <uuid>`:
 ## Timer
 
 An `on-modify` hook links the two tools: `task <uuid> start` runs `timew start` with the area, project,
-value and description as tags, and `stop` or `done` stops it. Start and stop work through `task`, so
+value and description as tags, and `stop`, `done` or `delete` stops it. Start and stop work through `task`, so
 both agree. Do not start or stop a task unless the user asks.
 
 - Before you start a task, `stop` the one in `+ACTIVE`. The hook does not: the old task stays active, and
   stopping either one later stops the timer.
-- Before you `delete` an active task, `stop` it. `delete` leaves the timer running.
 - An edit to an active task does not change its interval. Retag `@1` with `timew` if it matters.
-- The lock screen runs `timew stop` only, so a task can be active with no timer. To resume, `stop` the
-  task and `start` it again.
+- The lock screen stops the active tasks and the timer. To resume, `start` the task again.
+- `timew stop` alone leaves the task active, and `task start` then fails. `stop` the task first.
 
 Read with `timew export <range> [tag]` (JSON), `timew summary :ids <range>`, or `timew review :week`
 (hours by area and value). `timew get dom.active` prints 1 if the timer runs.
