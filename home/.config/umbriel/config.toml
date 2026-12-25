@@ -310,7 +310,12 @@ background_render = true
 
 # See docs/user/window-rules.md#capture-protection.
 [[window_rule]]
-match.app_id = ["1password", "proton-pass", "proton-mail", "signal", "slack", "md.obsidian.Obsidian"]
+match.app_id = [
+  "1password",
+  "proton-mail",
+  "proton-pass",
+  "signal",
+]
 block_capture = true
 
 [[window_rule]]
