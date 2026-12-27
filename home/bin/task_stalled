@@ -3,9 +3,9 @@
 # A project note without a 'task-project' value is not checked.
 set -euo pipefail
 
-NOTES=~/Documents/Obsidian/Vault/notes
+PROJECTS=~/Documents/Obsidian/Vault/projects
 
-grep -lx -- '  - project/inprogress' "$NOTES"/*.md |
+grep -lx -- 'status: active' "$PROJECTS"/*.md |
   xargs -rd '\n' grep -h '^task-project: .' |
   while read -r _ project; do
     count=$(task rc.context= rc.verbose=nothing "project:$project" +READY -waiting count </dev/null)

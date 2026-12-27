@@ -1,6 +1,6 @@
 ---
 name: taskwarrior
-description: Read and change Taskwarrior tasks (`task`) and Timewarrior time (`timew`) with the user's areas, contexts, tags, estimates and timer hook. Use for any ad hoc task or time request (add, find, update, reschedule, complete or delete tasks, start or stop work, fix tracked time), before task edits in the daily, weekly, morning or evening review, and when changing the Taskwarrior config.
+description: Read and change Taskwarrior tasks (`task`) and Timewarrior time (`timew`) with the user's areas (personal, work), contexts, tags, estimates and timer hook. Use for any ad hoc task or time request (add, find, update, reschedule, complete or delete tasks, start or stop work, fix tracked time), before task edits in the daily, weekly, morning or evening review, and when changing the Taskwarrior config.
 ---
 
 # Taskwarrior and Timewarrior
@@ -17,8 +17,9 @@ task rc.context= rc.confirmation=0 rc.bulk=0 <uuid> <uuid> <uuid> modify ... </d
 ```
 
 - **`rc.context=`** always. The active context changes under you, and it is applied unevenly: reports
-  and `count` use it, `export` and `modify` ignore it, and `add` in `work` sets `area:dnsimple`. Put the
-  scope in the filter instead: `area:dnsimple` for work, `area.not:dnsimple` for personal.
+  and `count` use it, `export` and `modify` ignore it, and `add` in `work` sets `area:work`. Put the
+  scope in the filter instead: `area:work` or `area:personal`. Tasks completed before 2026-12-27 can have
+  the old areas: `dnsimple` (work), `music`, `streaming`, `home` (personal).
 - **`</dev/null`** always. Without it a prompt hangs; with it a prompt means no.
 - **`rc.bulk=0`** for 3 or more tasks. `rc.confirmation=0` alone changes nothing there and exits 1.
   Run the same filter as a read first and check the list.
@@ -30,14 +31,18 @@ task rc.context= rc.confirmation=0 rc.bulk=0 <uuid> <uuid> <uuid> modify ... </d
 
 ## Data model
 
+The rules for the fields (what each value means, estimates, the daily aim) are in `notes/System Flow.md` of the
+personal vault, `~/Documents/Obsidian/Vault`. The allowed values are in `~/.config/task/taskrc`
+(`task _get rc.uda.area.values`). Do not copy them here. This table is what you need for a command:
+
 | Field | Meaning |
 | --- | --- |
-| `area` | `personal`, `music`, `streaming`, `home` or `dnsimple`. One per task. None = inbox |
+| `area` | One per task. None = inbox |
 | `project` | The slug of a project note, with sub-projects as `nnn.setup`. None = single action |
 | `+next` | Selected for today |
 | `+waiting` | Waits on another person. Description `Who: what`. `due` is the next follow-up. Each follow-up is an annotation |
-| `estimate` | Pomodoros: `1`, `2`, or `b` (batch, smaller than one). Only on `+next` tasks. Split anything over `2` |
-| `value` | `high` (important or project work) or `low` (upkeep). None counts as high |
+| `estimate` | Pomodoros. Only on `+next` tasks |
+| `value` | None counts as high |
 | `url` | The primary link: issue, PR, website or `obsidian://`. Not in an annotation |
 | `due` | A real deadline, or the next follow-up of a `+waiting` task |
 
@@ -59,7 +64,7 @@ status:completed end.after:<YYYY-MM-DD>
 ```
 
 Export dates are UTC. `task_stalled` lists active personal projects with no ready task.
-`task_untag -n` previews a reset of all `next` tags and estimates, in every area; without `-n` it applies it.
+`task_untag -n` previews a reset of all `next` tags and estimates, in the two areas; without `-n` it applies it.
 
 ## Change
 
@@ -135,5 +140,5 @@ timew undo                             # reverts the last timew command
 - Edit the shared file directly for a UDA, report or shared context; `task config` would put it on one
   machine only.
 - `recurrence=1` belongs on one machine only. More than one makes duplicate recurring tasks.
-- A new area goes in `uda.area.values` and a context in `taskrc`, and in `reports.review.areas` in
-  `timewarrior.cfg`.
+- The area list is `uda.area.values` in `taskrc`. `reports.review.areas` in `timewarrior.cfg` has the same
+  areas and the old names, so that reports on old time stay correct.

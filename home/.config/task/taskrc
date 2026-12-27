@@ -19,7 +19,7 @@ uda.estimate.values=2,1,b
 # Area. One per task. A task with no area is in the inbox.
 uda.area.type=string
 uda.area.label=Area
-uda.area.values=personal,music,streaming,dnsimple,home
+uda.area.values=personal,work
 
 # Value. 'high' is important or project work, 'low' is upkeep that must get done. No value = high.
 # Goes to timewarrior as a tag (see hooks/on-modify.timewarrior).
@@ -31,14 +31,9 @@ uda.value.values=high,low
 uda.url.type=string
 uda.url.label=URL
 
-# Contexts. New tasks stay in the inbox (no area), but in the work context they get area:dnsimple.
-context.me.read=( area.not:dnsimple and area.any: )
-context.home.read=area:home
-context.music.read=area:music
+# Contexts. New tasks stay in the inbox (no area).
 context.personal.read=area:personal
-context.streaming.read=area:streaming
-context.work.read=area:dnsimple
-context.work.write=area:dnsimple
+context.work.read=area:work
 
 # The 'waiting' tag marks tasks that wait on another person. It sinks them.
 urgency.user.tag.waiting.coefficient=-10
