@@ -103,7 +103,7 @@ These go after `task rc.context= rc.confirmation=0 <uuid>`:
 
 An `on-modify` hook links the two tools: `task <uuid> start` runs `timew start` with the area, project,
 value and description as tags, and `stop`, `done` or `delete` stops it. Start and stop work through `task`, so
-both agree. Do not start or stop a task unless the user asks. The one exception is the review tasks; see below.
+both agree. Do not start or stop a task unless the user asks.
 
 - Before you start a task, `stop` the one in `+ACTIVE`. The hook does not: the old task stays active, and
   stopping either one later stops the timer.
@@ -129,8 +129,8 @@ timew undo                             # reverts the last timew command
 
 The recurring `+review` tasks ("Morning review", "Evening review", "Weekly review") track the time of the reviews. They are not work items: leave them out of lists, totals and estimates.
 
-- The review skills start and complete them with `review-task.sh` of the morning review. Do not do it by hand.
-- Missed review: the user does nothing. The next run of that review deletes the older instances and records their dates.
+- The user starts each one before the review and completes it after. The review skills do not start, stop, or complete them.
+- Missed review: the user does nothing. The next run of that review deletes the older instances (`review-task.sh` of the morning review) and records their dates.
 
 ## Configuration
 
