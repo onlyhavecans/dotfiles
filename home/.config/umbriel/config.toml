@@ -122,17 +122,12 @@ natural_scroll = true
 # variant = "colemak_dh"
 # model = "pc104angle"
 
-[input.focus]
-follows_mouse = "sloppy"
-follows_mouse_max_scroll = 0.0
-
 [input.cursor]
 theme = "everforest-cursors"
 size = 32
 hardware_cursor = true
 hide_when_typing = true
 hide_timeout_ms = 1000
-follows_focus = true
 
 # ==============================================================================
 # Keybinds
