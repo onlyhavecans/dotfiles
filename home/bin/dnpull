@@ -26,8 +26,6 @@ if ! command -v fd &>/dev/null; then
 fi
 
 SEARCH_BASEDIR=$PWD
-# workmux worktrees live in repo__worktrees/<name> and have a .git file
-mapfile -t worktrees < <(fd --hidden --no-ignore --glob .git --type f --exclude .direnv --exclude gocode | grep '__worktrees/' | xargs -r -n1 dirname | sort)
 
 for dir in $(fd .git --hidden --no-ignore --exact --type d --prune --exclude opc --exclude .terraform --exclude '*__worktrees'); do
   LOCAL_DIR=$(realpath "$SEARCH_BASEDIR/$dir..")
@@ -62,6 +60,14 @@ for dir in $(fd .git --hidden --no-ignore --exact --type d --prune --exclude opc
     continue
   fi
 
+  # Needs the fetch --prune from git sm; workmux asks first and skips uncommitted changes
+  if [[ -d "${PWD}__worktrees" ]]; then
+    status_message "Removing worktrees with deleted remote branches"
+    if ! workmux rm --gone; then
+      errors+=("workmux rm --gone errored $PWD")
+    fi
+  fi
+
   status_message "running maint"
   if ! git_maint; then
     errors+=("git_maint errored $PWD")
@@ -73,6 +79,9 @@ done
 
 echo ""
 echo ""
+cd "$SEARCH_BASEDIR" || exit 1
+# workmux worktrees live in repo__worktrees/<name> and have a .git file
+mapfile -t worktrees < <(fd --hidden --no-ignore --glob .git --type f --exclude .direnv --exclude gocode | grep '__worktrees/' | xargs -r -n1 dirname | sort)
 header_status_message "Skipped the following worktrees"
 for i in "${worktrees[@]}"; do
   echo "$SEARCH_BASEDIR/$i"
