@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Kanban view of Taskwarrior: backlog, in progress (active, or tagged +claude), done in the last 7 days.
+# Arguments are an extra filter: task_kanban area:work
+set -euo pipefail
+
+EXTRA=("$@")
+
+column() { # title, jq sort, filter...
+  local title=$1 sort=$2
+  shift 2
+  task rc.context= rc.verbose=nothing -review "${EXTRA[@]}" "$@" export </dev/null |
+    jq -r --arg title "$title" "$sort"' | "\($title) (\(length))", "", (.[] |
+      (.tags // []) as $tags |
+      (if $tags | index("claude") then "claude: " elif $tags | index("next") then "* " else "" end)
+      + .description
+      + (if .project then " [\(.project)]" else "" end))'
+}
+
+pr -m -t -w "$(tput cols)" \
+  <(column Backlog 'sort_by(-.urgency)' +PENDING -ACTIVE -claude -WAITING) \
+  <(column 'In progress' 'sort_by(-.urgency)' +PENDING '( +ACTIVE or +claude )') \
+  <(column 'Done, 7 days' 'sort_by(.end) | reverse' status:completed end.after:now-7d)

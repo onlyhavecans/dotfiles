@@ -41,6 +41,7 @@ personal vault, `~/Documents/Obsidian/Vault`. The allowed values are in `~/.conf
 | `project` | The slug of a project note, with sub-projects as `nnn.setup`. None = single action |
 | `+next` | Selected for today |
 | `+waiting` | Waits on another person. Description `Who: what`. `due` is the next follow-up. Each follow-up is an annotation |
+| `+claude` | An agent is working on it now: the "In progress" column of `task_kanban`. Add it when you begin work on a task, remove it when you stop or complete it. Do not `start` the task: that runs the user's timer |
 | `estimate` | Pomodoros. Only on `+next` tasks |
 | `value` | None counts as high |
 | `url` | The primary link: issue, PR, website or `obsidian://`. Not in an annotation |
@@ -64,6 +65,7 @@ status:completed end.after:<YYYY-MM-DD>
 ```
 
 Export dates are UTC. `task_stalled` lists active personal projects with no ready task.
+`task_kanban [filter]` prints the board: backlog, in progress (`+ACTIVE` or `+claude`), done in the last 7 days.
 `task_untag -n` previews a reset of all `next` tags and estimates, in the two areas; without `-n` it applies it.
 
 ## Change
