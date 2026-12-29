@@ -1,6 +1,9 @@
 ---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 git:
   autoFetch: false
   diffRenderers:
     - command: delta --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+gui:
+  separateStagedAndUnstagedFiles: false
 notARepository: "quit"
