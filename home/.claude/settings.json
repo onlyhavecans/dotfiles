@@ -8,7 +8,8 @@
   "permissions": {
     "deny": [
       "Read(.envrc)",
-      "Read(.env)"
+      "Read(.env)",
+      "Read(~/.config/task/secrets.rc)"
     ],
     "defaultMode": "auto"
   },
@@ -75,6 +76,9 @@
     "ponytail@ponytail": true,
     "cc-plugin-you-should-know@builtin": true,
     "claude-md-management@anthropic-plugin-directory": true
+  },
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
