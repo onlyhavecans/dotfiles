@@ -72,3 +72,4 @@ venv/*
 
 # Claude
 **/.claude/settings.local.json
+.td-root
