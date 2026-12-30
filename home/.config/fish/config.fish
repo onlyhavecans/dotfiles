@@ -9,6 +9,11 @@ set -gx BAT_THEME ansi
 set -gx MOSH_SERVER_SIGNAL_TMOUT 60
 set -gx MOSH_SERVER_NETWORK_TMOUT 2592000
 
+# Point Docker clients at the rootless Podman socket
+if not set -q DOCKER_HOST; and test -S "$XDG_RUNTIME_DIR/podman/podman.sock"
+    set -gx DOCKER_HOST "unix://$XDG_RUNTIME_DIR/podman/podman.sock"
+end
+
 # SSH agent (needed for scripts)
 ## Client
 if test -z "$SSH_TTY"; and test -S "$HOME/.ssh/proton-pass-ssh-agent.sock"
