@@ -16,10 +16,9 @@ Actual comment starts here.
 ```
 
 Use the human-readable name of the model that wrote the comment, as reported by
-the harness, runtime info, or model catalog, and the user's name or GitHub
-login. Treat models reported by the harness as public by default; do not omit or
-replace a known model name because it is newer than your training cutoff or
-unfamiliar.
+the harness, runtime info, or model catalog. Treat models reported by the
+harness as public by default; do not omit or replace a known model name because
+it is newer than your training cutoff or unfamiliar.
 
 Use the harness name alone only when the harness does not expose a model name.
 Do not guess or substitute another model's name.
