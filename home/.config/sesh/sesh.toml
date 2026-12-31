@@ -39,6 +39,11 @@ alias = "dot"
 path = "~/.homesick/repos/dotfiles"
 
 [[session]]
+name = "Vault"
+alias = "ov"
+path = "~/Documents/Obsidian/Vault"
+
+[[session]]
 name = "DNSimple"
 alias = "dn"
 path = "~/Code/dnsimple"
@@ -94,6 +99,9 @@ path = "~/.homesick/repos/dnsimple"
 # Panes
 
 [[pane]]
+name = "cmd"
+
+[[pane]]
 name = "just test"
 startup_command = "just test"
 
@@ -104,6 +112,3 @@ startup_command = "claude"
 [[pane]]
 name = "pull"
 startup_command = "git pull"
-
-[[pane]]
-name = "cmd"
