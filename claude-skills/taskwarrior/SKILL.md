@@ -45,7 +45,7 @@ personal vault, `~/Documents/Obsidian/Vault`. The allowed values are in `~/.conf
 | `estimate` | Pomodoros. Only on `+next` tasks |
 | `value` | None counts as high |
 | `url` | The primary link: issue, PR, website or `obsidian://`. Not in an annotation |
-| `due` | A real deadline, or the next follow-up of a `+waiting` task |
+| `due` | A hard deadline (do or drop), the next follow-up of a `+waiting` task, or the date of a recurring task. Never add or guess one: set it only if the user gives a deadline. "Do it Friday" is `scheduled` |
 
 - `+waiting` is the user's tag. `+WAITING` and `task waiting` are different: tasks hidden by a `wait` date.
 - `+READY` hides blocked tasks and future `wait` or `scheduled` dates, but not `+waiting` tasks.
@@ -87,7 +87,9 @@ These go after `task rc.context= rc.confirmation=0 <uuid>`:
 | --- | --- |
 | Plan for today | `modify +next estimate:<1\|2\|b>` |
 | Remove from today | `modify -next estimate:` |
-| Reschedule, or clear the date | `modify due:<date>`, `modify due:` |
+| Set or clear the day to start | `modify scheduled:<date>`, `modify scheduled:` |
+| Clear a false deadline | `modify due:` |
+| The deadline itself moved | `modify due:<date>` |
 | Log a follow-up | `annotate -- "Followed up: <how>"`, then `modify due:<next>` |
 | Block on another task | `modify depends:<uuid>` |
 | Work is complete | `done` |
