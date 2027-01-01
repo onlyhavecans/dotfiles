@@ -46,6 +46,7 @@ personal vault, `~/Documents/Obsidian/Vault`. The allowed values are in `~/.conf
 | `value` | None counts as high |
 | `url` | The primary link: issue, PR, website or `obsidian://`. Not in an annotation |
 | `due` | A hard deadline (do or drop), the next follow-up of a `+waiting` task, or the date of a recurring task. Never add or guess one: set it only if the user gives a deadline. "Do it Friday" is `scheduled` |
+| `scheduled` | The first day the task can start (office closed, part not here yet), or a day the user names. It hides the task until then, so never use it to spread work over days: that is `+next`, set in each daily review |
 
 - `+waiting` is the user's tag. `+WAITING` and `task waiting` are different: tasks hidden by a `wait` date.
 - `+READY` hides blocked tasks and future `wait` or `scheduled` dates, but not `+waiting` tasks.
@@ -87,7 +88,7 @@ These go after `task rc.context= rc.confirmation=0 <uuid>`:
 | --- | --- |
 | Plan for today | `modify +next estimate:<1\|2\|b>` |
 | Remove from today | `modify -next estimate:` |
-| Set or clear the day to start | `modify scheduled:<date>`, `modify scheduled:` |
+| Set or clear the first day it can start | `modify scheduled:<date>`, `modify scheduled:` |
 | Clear a false deadline | `modify due:` |
 | The deadline itself moved | `modify due:<date>` |
 | Log a follow-up | `annotate -- "Followed up: <how>"`, then `modify due:<next>` |
